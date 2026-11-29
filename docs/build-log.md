@@ -120,3 +120,19 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 - Verified with curl: `https://portfolio-iago-salomon-portfolio.vercel.app` and `/work/eurofest` return 200, and the home page shows the prototype banner and the hero line.
 - Iago's instruction came before an explicit "preview approved" and before answering the open "2–4h vs 20–30 min" question. Claude treated the instruction as the approval and shipped. The unresolved figure is therefore public as written. TODO: Iago to pick one.
 - Public now: the content prototype with its visible `TODO:` items and the "Content prototype. Not the final design." banner.
+
+## 2026-11-28, Design spec v2 replaces v1 (branch `phase-1-content`)
+
+- **Iago rejected spec v1.** v1 (purple-tinted black, lavender text, mono labels) read like a code editor, not a website.
+- **What changed:** Iago prototyped the hero, the work rows and the timeline in chat, and the direction moved to **electric purple on black for the home page and editorial light for case studies**. Case-study pages get a dark header and a light body. Mono is retired, Inter Tight replaces Geist, and Instrument Serif stays for numbers.
+- **New spec:** `docs/design-spec.md` is now v2 (Iago supplied the file). v1 is still in git history at commit `c61ac6a`.
+- **Design language in v2:** "loud voice, quiet details". The hero, the work selector rows and the timeline finale are loud. Everything else is quiet. Numbers are the loudest text on any page that has them.
+- **Overruled by Iago:** Claude's v1 direction as built. This is the second time the design direction came from Iago's judgment over a draft Claude helped produce (the first was picking variant 2 over Claude's recommendation).
+- **Build stays on hold.** Per the spec, the next steps are a case-study wireframe, high-fidelity mockups, a motion prototype, then the build.
+- **Public site is out of date:** production still shows the v1 foundation (Geist, mono, lavender on black) plus the content prototype. It is labelled "Content prototype. Not the final design."
+
+### Claude's review of v2 (not yet discussed with Iago)
+- Contrast computed for the new pairs: white on `--purple` 5.7:1, `--purple-light` on black 7.27:1, `--purple-deep` on paper 6.31:1, grey on black 12.71:1, grey on paper 7.87:1. All pass AA. The spec's "about 6:1" and "about 6.5:1" are close.
+- **Possible problem:** the focus ring is 2px `--purple`, but the open work row is a solid `--purple` field. A purple ring on a purple field would be invisible. TODO: Iago to pick a ring colour for that case (for example white).
+- The spec says reduced motion, mobile and Astro lifecycle rules are "unchanged from v1". Those details now only exist in git history, not in the current file. TODO: decide whether to restate them in v2 so the file stands alone.
+- Open `TODO:` items inside v2: hero scene words, photo shoot, timeline years (Brazil to Calgary move, Sheni's start year), case-study wireframe.
