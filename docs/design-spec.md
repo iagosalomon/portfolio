@@ -156,6 +156,16 @@ Reduced motion, mobile and Astro lifecycle rules are unchanged from v1: `gsap.ma
 ## Accessibility and performance
 Unchanged: semantic HTML, skip link, visible focus ring (2px `--purple`), Lighthouse 95+, test at 375 / 768 / 1440px. Hero scene images must be compressed (AVIF/WebP) and preloaded one ahead.
 
+## Changes from the high-fidelity round (Nov 28, evening)
+- **Hero:** full screen, Iago centred. On scroll the hero stays pinned; the photo eases back (scale 1 → 0.82, down 120px), the name drifts up, everything fades, and the content sheet (36px top radius) glides over it.
+- **Glide everywhere:** pinned background layers with content sliding over them is the site's signature feel (home hero, case-study header). Built with sticky positioning + Lenis + GSAP.
+- **Work rows:** open with a smooth height and colour transition; the first row opens on its own when the section appears. Mini-visuals animate after the row opens (funnel bars grow in sequence, the hours bar shrinks, the SEO score counts 65 → 100). Tap to open on touch screens.
+- **Timeline:** a sticky "What I learned at…" panel on the left updates per milestone while the meters fill; past milestones lit, future ones dimmed. Under ~860px it becomes a sticky bar above the list. The learned lines are drafts for Iago to rewrite in his own words.
+- **Finale showcase:** full-width purple section, "End to end: business, tech and design." Three cards, then Focus: AI and product · Built for: product, AI implementation and automation roles.
+- **Case study:** sticky header that eases back as the sheet slides over; the section menu tracks the scroll; the pipeline steps advance with scroll; results bars grow on entry; sections fade up. Mobile: the menu becomes a top progress bar, decisions become cards, steps stack.
+- **Backlog:** the Sheni's website work becomes its own full case study (after the mockups).
+- Responsive preview pages (`/preview/`) were built from the mockups for real-device review.
+
 ## Status
 - Approved: design language, colour (1 + 2 mix), type, hero concept, work rows v2, timeline, case-study wireframe, sheet slide-over, motion all around.
 - Next: high-fidelity mockups (home + Eurofest case study, desktop + mobile) → motion prototype → build.

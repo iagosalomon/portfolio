@@ -5,7 +5,7 @@ Source for the "how I built this" case study. One entry per session.
 ## 2026-11-28, Phase 0: setup and placeholder
 
 - **Started:** 3:46 pm MT
-- **Ended:** 7:20 pm MT (session end, confirmed by Iago).
+- **Ended:** 7:50 pm MT (session end, confirmed by Iago).
 
 ### What was done
 - Read CLAUDE.md, wrote a Phase 0 plan, and waited for Iago's OK before changing anything.
@@ -41,7 +41,7 @@ Source for the "how I built this" case study. One entry per session.
 
 ## 2026-11-28, Phase 1: design direction
 
-- **Start and end time:** same session as Phase 0, 3:46 pm to 7:20 pm MT.
+- **Start and end time:** same session as Phase 0, 3:46 pm to 7:50 pm MT.
 
 ### What was done
 - Two research agents ran in parallel while Claude built Phase 0 (see the 6:16 pm entry above).
@@ -139,7 +139,7 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 
 ## 2026-11-28, Design session: spec v2.1 and the hero placeholder (branch `phase-1-content`)
 
-**Session:** 3:46 pm to 7:20 pm MT. This entry sums up tonight's design work. It supersedes the earlier "Design spec v2" entry, which covered the first version of the new direction.
+**Session:** 3:46 pm to 7:50 pm MT. This entry sums up tonight's design work. It supersedes the earlier "Design spec v2" entry, which covered the first version of the new direction.
 
 ### What happened
 - **Iago rejected spec v1** because it read like a code editor, not a website. The direction moved to **electric purple on black for the home page and editorial light for case studies**.
@@ -162,3 +162,31 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 - The spec's title line still reads "Design spec v2" even though Iago calls it v2.1. Claude left Iago's file as written. TODO: Iago to relabel it if wanted.
 - Still open from the earlier review: the focus ring is `--purple` and the open work row is a `--purple` field, so the ring would be invisible there. v2.1 does not change this.
 - The public site still shows the v1 look with the content prototype banner. Build is on hold, so it stays that way for now.
+
+## 2026-11-28, High-fidelity mockups and the design preview (branch `preview-v1`)
+
+**Session end: 7:50 pm MT.**
+
+### What happened
+- **High-fidelity mockups** were made on a design canvas and iterated live with Iago. What the round produced:
+  - A full-screen hero that animates out on scroll.
+  - Content gliding over pinned layers, which is now the site's signature feel.
+  - Animated previews inside the work rows.
+  - A sticky "What I learned" panel in the timeline.
+  - A "Why I do this" story section in Iago's own words.
+  - An end-to-end showcase section.
+  - A scroll-tracking menu on the case-study page.
+- **Spec v2.2** (`docs/design-spec.md`) records these changes in a new section, "Changes from the high-fidelity round".
+- **Responsive preview pages** were built from the approved mockups so Iago could review on a real phone and collect feedback from a reviewer. They live in `public/preview/` (`index.html`, `eurofest.html`, `hero-me.webp`).
+- **These are standalone static pages, not the Astro build.** Claude did not write or edit them. Claude committed them as supplied. Both pages carry `noindex`, and the Astro home page at `/` is unchanged.
+
+### Process
+- Plan shown first, Iago approved ("ok"). The preview URL goes to Iago before anything merges. Merging `preview-v1` and `phase-1-content` into `main` waits for Iago's approval of the preview.
+
+### Notes from Claude
+- The preview pages load Inter Tight and Instrument Serif from Google Fonts. The real build must self-host them, per the spec. TODO: self-host fonts in the Astro build.
+- The spec's title line still reads "Design spec v2" while the content is v2.2. TODO: Iago to relabel if wanted.
+- After the merge, the public site shows two designs: the v1-look prototype at `/` and the new design at `/preview/`. This is temporary.
+
+### Backlog
+- Make the Sheni's website work its own full case study (after the mockups).
