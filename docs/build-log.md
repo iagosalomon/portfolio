@@ -75,3 +75,18 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 - Iago supplied the real email and LinkedIn URL, which replaced the `TODO:` placeholders in the footer. The email is now a `mailto:` link. Click to copy comes with the home page in step 2.
 - Approved merges, in order: `phase-1-design`, then `phase-2a-foundation`, into `main`. This is the first time the branch-then-approve workflow ran start to finish.
 - TODO: 768px was never viewed by Claude. Covered only if Iago's desktop and phone review included a tablet width.
+
+## 2026-11-28, Phase 1 content step (branch `phase-1-content`)
+
+- **Paused the build after step 1.** The plan went from the design spec straight to building, and the content step was skipped. Iago caught it. When Claude planned step 2 (home page with real draft content), it had no real content to work from and had to ask Iago for the featured projects, numbers and timeline facts.
+- **Decision:** hold all build work and go back to content first. Iago wrote `docs/base-content.md` (version 0.1): sitemap, home copy, the 13-part case-study template, base content for 8 case studies, and the About page.
+- Nothing was built or merged during the pause. Step 2 stays unplanned until Iago approves the content.
+- Steps 1 (foundation) was already approved and merged before the pause. See the Phase 2a step 1 entry.
+
+### Lesson for the case study
+- A design spec is not content. The pipeline needs a content step between design and build, or the build runs ahead of what the site has to say. Iago, as product owner, caught what Claude's plan did not.
+
+### Notes from Claude
+- The content file was first saved at the repo root. Claude moved it to `docs/base-content.md`, the same slip as with the design spec.
+- The file refers to `07_Portfolio_Case_Studies.md` as a source. That file is not in the repo, so Claude has not read it.
+- The file lists open `TODO:` items for facts Iago still has to supply (final Eurofest count, agent time data, paperless numbers, Find your Tune status, and more).
