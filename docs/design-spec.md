@@ -89,11 +89,26 @@ Weights 400 and 500. Sentence case, except your name.
 
 ---
 
-## Case-study pages (dark header, light body)
-- **Header (`--black`):** breadcrumb, a small "Iago Salomon · Product + AI" identity line (many visitors arrive by direct link and never see the home page), H1, one-line summary, and the stat row with numbers in `--purple-light`.
-- **Body (`--paper`):** facts block, sections, decisions table, the pipeline diagram and the results visual, with numbers and links in `--purple-deep`.
-- **End:** contact block (not just "next case") + next case study.
-- Full wireframe: `TODO:` next design step.
+## Case-study pages (dark header, light sheet)
+Wireframe approved Nov 28, 2026.
+
+1. **Nav + identity line** (`--black`): "Iago Salomon · Product + AI" for direct-link visitors.
+2. **Header** (`--black`): breadcrumb + date, H1 with the headline number in it (Instrument Serif, `--purple-light`), one-line summary.
+3. **Stat row:** 2 to 3 numbers that count up once. This is the morph target when a home-page row opens into the case study.
+4. **The sheet** (`--paper`, 24px top radius): slides up over the header (see motion). Inside it:
+   - Sticky section index on the left (desktop); current section in `--purple-deep`. Mobile: a thin progress line under the nav.
+   - Facts block (role, when, built in, tools)
+   - Context, problem, what I found: outcome-first subheads, evidence (screenshot + key numbers) beside the text
+   - Decisions and trade-offs: a real table; on mobile each row becomes a card
+   - What I built: **signature 1**, the pinned pipeline
+   - Results: **signature 2**, the funnel or before/after visual
+   - What I learned: **big pull-quote lines** (Instrument Serif), quotable in interviews
+   - What's next
+   - Gallery: screenshots and artifacts, click to enlarge
+5. **Contact** (`--black`, revealed as the sheet lifts away): "Want this kind of thinking on your team?" + Email me (purple pill), LinkedIn, Resume.
+6. **Next case:** styled like a home-page work row and opens the same way, so the site feels like one system.
+
+Smaller case studies skip sections they don't need; the order never changes.
 
 ---
 
@@ -108,12 +123,40 @@ Weights 400 and 500. Sentence case, except your name.
 | Page transition | Home row morphs into the case-study header (`transition:name`), or a `--purple` wipe |
 | Signature (case study) | Pipeline draws itself on scroll (DrawSVG); Eurofest funnel counts up |
 
+### The sheet slide-over (case studies)
+- The dark header is pinned. As you scroll, the `--paper` sheet slides up over it with 24px rounded top corners.
+- Underneath, the header scales to 0.92 and fades to ~0.35 opacity, scrubbed to scroll, so it feels tucked away.
+- At the end, the sheet scrolls off the top and reveals the pinned dark contact section underneath (reveal-footer pattern).
+- Mobile: same effect, lighter (no scale, fade only). Reduced motion: a normal page with no pinning.
+
+### Motion all around (every section moves, nothing waits on it)
+| Where | Motion |
+|---|---|
+| Nav | Hides on scroll down, returns on scroll up |
+| Section subheads | Masked line reveal |
+| Body paragraphs | 16px fade-up, small stagger |
+| Facts block | Items cascade in, 0.05s stagger |
+| Evidence screenshots | Clip-path reveal, inner scale 1.1 → 1 |
+| Key numbers in text | Count up once on entry |
+| Decisions table | Rows cascade in top to bottom |
+| Sticky index | Active item slides a purple marker to the current section |
+| Pull quotes | Word-by-word reveal, scrubbed to scroll |
+| Gallery | Staggered clip reveals; enlarge with a Flip zoom |
+| Buttons and links | Underline draws in; pills fill purple from left on hover |
+| Next case | Opens like a home-page row on hover |
+| Custom cursor (desktop only, optional) | A small dot that grows into "Open" over work rows and next-case links |
+
+Rule: motion supports reading. Content is always readable within ~0.6s, nothing loops (except the hero scenes), and everything collapses to instant under reduced motion.
+
+### Hero photo rule
+The hero cutout wears all black, so scenes behind it are **never pure black**: they stay mid-tone or purple-tinted so the silhouette reads. Placeholder cutout made Nov 28 from Iago's photo (background removed); in the repo under `src/assets/hero/`. Replace with the real shoot later.
+
 Reduced motion, mobile and Astro lifecycle rules are unchanged from v1: `gsap.matchMedia()`, no pinning under 768px, init on `astro:page-load`, clean up on `astro:before-swap`.
 
 ## Accessibility and performance
 Unchanged: semantic HTML, skip link, visible focus ring (2px `--purple`), Lighthouse 95+, test at 375 / 768 / 1440px. Hero scene images must be compressed (AVIF/WebP) and preloaded one ahead.
 
 ## Status
-- Approved: design language, colour (1 + 2 mix), type, hero concept, work rows v2, timeline.
-- Next: case-study page wireframe → high-fidelity mockups → motion prototype → build.
+- Approved: design language, colour (1 + 2 mix), type, hero concept, work rows v2, timeline, case-study wireframe, sheet slide-over, motion all around.
+- Next: high-fidelity mockups (home + Eurofest case study, desktop + mobile) → motion prototype → build.
 - Build is on hold until the mockups are approved.

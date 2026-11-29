@@ -5,7 +5,7 @@ Source for the "how I built this" case study. One entry per session.
 ## 2026-11-28, Phase 0: setup and placeholder
 
 - **Started:** 3:46 pm MT
-- **Ended:** 6:30 pm MT (provisional). TODO: confirm the real end time when the session ends.
+- **Ended:** 7:20 pm MT (session end, confirmed by Iago).
 
 ### What was done
 - Read CLAUDE.md, wrote a Phase 0 plan, and waited for Iago's OK before changing anything.
@@ -41,7 +41,7 @@ Source for the "how I built this" case study. One entry per session.
 
 ## 2026-11-28, Phase 1: design direction
 
-- **Start and end time:** TODO: Iago to confirm.
+- **Start and end time:** same session as Phase 0, 3:46 pm to 7:20 pm MT.
 
 ### What was done
 - Two research agents ran in parallel while Claude built Phase 0 (see the 6:16 pm entry above).
@@ -136,3 +136,29 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 - **Possible problem:** the focus ring is 2px `--purple`, but the open work row is a solid `--purple` field. A purple ring on a purple field would be invisible. TODO: Iago to pick a ring colour for that case (for example white).
 - The spec says reduced motion, mobile and Astro lifecycle rules are "unchanged from v1". Those details now only exist in git history, not in the current file. TODO: decide whether to restate them in v2 so the file stands alone.
 - Open `TODO:` items inside v2: hero scene words, photo shoot, timeline years (Brazil to Calgary move, Sheni's start year), case-study wireframe.
+
+## 2026-11-28, Design session: spec v2.1 and the hero placeholder (branch `phase-1-content`)
+
+**Session:** 3:46 pm to 7:20 pm MT. This entry sums up tonight's design work. It supersedes the earlier "Design spec v2" entry, which covered the first version of the new direction.
+
+### What happened
+- **Iago rejected spec v1** because it read like a code editor, not a website. The direction moved to **electric purple on black for the home page and editorial light for case studies**.
+- **Designed and prototyped in chat:** the hero (Iago stays fixed while scenes cycle behind him by ability), work rows that expand with a live mini-visual, a timeline with skill meters, the case-study wireframe, and the sheet slide-over effect.
+- **Spec v2.1 approved** (`docs/design-spec.md`). It adds the approved case-study wireframe, the sheet slide-over, a "motion all around" table, and a hero photo rule (scenes behind the all-black cutout are never pure black).
+- **Placeholder hero cutout** made from Iago's photo (background removed). It is committed at `src/assets/hero/me-placeholder.png` (476 x 1361 PNG, about 630 KB). **It is a placeholder.** The real photo shoot replaces it later. TODO: compress to AVIF or WebP when the hero is built, per the spec's performance rule.
+
+### Iago's calls tonight
+- Caught that we skipped the content step, and sent the build back to content first.
+- Rejected the IDE look.
+- Picked the 1 + 2 colour mix (dark and electric for home and case-study headers, light and editorial for case-study bodies).
+- Asked for the sheet slide-over effect and for motion in every section.
+
+### Decisions and why
+- **Build stays on hold** until the high-fidelity mockups (home and Eurofest case study, desktop and mobile) are approved. After that: motion prototype, then build.
+- **Nothing merged.** Everything here sits on `phase-1-content`.
+
+### Housekeeping (Claude)
+- The v2.1 spec was saved over `astro.config.mjs` instead of `docs/design-spec.md`, which replaced the Astro config with the spec text. Claude moved the spec into `docs/design-spec.md` and restored `astro.config.mjs` from git. The build passes again. The photo was saved as `src/assets/me_cutout_trim.png` and moved to `src/assets/hero/me-placeholder.png`.
+- The spec's title line still reads "Design spec v2" even though Iago calls it v2.1. Claude left Iago's file as written. TODO: Iago to relabel it if wanted.
+- Still open from the earlier review: the focus ring is `--purple` and the open work row is a `--purple` field, so the ring would be invisible there. v2.1 does not change this.
+- The public site still shows the v1 look with the content prototype banner. Build is on hold, so it stays that way for now.
