@@ -1,0 +1,234 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Todo from '../../components/Todo.astro';
+
+export async function getStaticPaths() {
+	const studies = await getCollection('case-studies');
+	return studies.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const isTodo = (s: string) => s.startsWith('TODO:');
+---
+
+<Base title={`${d.title} | Iago Salomon`} description={d.summary}>
+	<article class="container study">
+		<header class="head">
+			<p class="label"><a href="/#work">work</a> / {entry.id}</p>
+			<h1>{d.title}</h1>
+			<p class="summary muted">{d.summary}</p>
+			<p class="metric">{d.headline}</p>
+		</header>
+
+		<ul class="stats">
+			{
+				d.stats.map((s) => (
+					<li class="stat">
+						<p class="metric small">{s.value}</p>
+						<p class="label">{s.label}</p>
+					</li>
+				))
+			}
+		</ul>
+
+		<dl class="facts">
+			{
+				d.facts.map((f) => (
+					<div>
+						<dt class="label">{f.key}</dt>
+						<dd>{f.value}</dd>
+					</div>
+				))
+			}
+		</dl>
+
+		<section aria-labelledby="context">
+			<h2 id="context">Context</h2>
+			{d.context.map((t) => <p>{t}</p>)}
+		</section>
+
+		<section aria-labelledby="problem">
+			<h2 id="problem">The problem</h2>
+			{d.problem.map((t) => <p>{t}</p>)}
+		</section>
+
+		<section aria-labelledby="found">
+			<h2 id="found">What I found</h2>
+			{d.found.map((t) => <p>{t}</p>)}
+		</section>
+
+		<section aria-labelledby="decisions">
+			<h2 id="decisions">Decisions and trade-offs</h2>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Decision</th>
+							<th scope="col">Trade-off</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							d.decisions.map((r) => (
+								<tr>
+									<td>{r.decision}</td>
+									<td>{isTodo(r.tradeoff) ? <Todo text={r.tradeoff} /> : r.tradeoff}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section aria-labelledby="built">
+			<h2 id="built">What I built</h2>
+			<ol class="steps">
+				{d.built.map((s) => <li>{s}</li>)}
+			</ol>
+		</section>
+
+		<section aria-labelledby="results">
+			<h2 id="results">Results</h2>
+			<ul class="results">
+				{
+					d.results.rows.map((r) => (
+						<li>
+							<p class="metric small">{r.value}</p>
+							<p class="label">{r.label}</p>
+						</li>
+					))
+				}
+			</ul>
+			<p>{d.results.note}</p>
+		</section>
+
+		<section aria-labelledby="learned">
+			<h2 id="learned">What I learned</h2>
+			<ul class="list">
+				{d.learned.map((t) => <li>{t}</li>)}
+			</ul>
+		</section>
+
+		<section aria-labelledby="next">
+			<h2 id="next">What's next</h2>
+			<ul class="list">
+				{d.next.map((t) => <li>{isTodo(t) ? <Todo text={t} /> : t}</li>)}
+			</ul>
+		</section>
+
+		<section aria-labelledby="gallery">
+			<h2 id="gallery">Gallery</h2>
+			<ul class="list">
+				{d.gallery.map((t) => <li><Todo text={t} /></li>)}
+			</ul>
+		</section>
+
+		<section class="nextcase" aria-labelledby="nextcase">
+			<h2 id="nextcase">Next case study</h2>
+			<p>{d.nextCase.title} <span class="label">{d.nextCase.note}</span></p>
+		</section>
+	</article>
+</Base>
+
+<style>
+	.study {
+		padding-block: var(--space-8);
+		display: grid;
+		gap: var(--space-7);
+	}
+	.study > section {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+	}
+	.head {
+		display: grid;
+		gap: var(--space-4);
+	}
+	h1 {
+		font-size: var(--fs-h1);
+		line-height: var(--lh-h1);
+	}
+	h2 {
+		font-size: var(--fs-h2);
+		line-height: var(--lh-h2);
+	}
+	.metric {
+		font-family: var(--font-serif);
+		font-size: var(--fs-metric);
+		line-height: var(--lh-metric);
+		color: var(--accent);
+	}
+	.metric.small {
+		font-size: var(--fs-h1);
+	}
+	.stats,
+	.results {
+		display: grid;
+		gap: var(--space-4);
+	}
+	.stat {
+		background: var(--surface);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-card);
+		padding: var(--space-5);
+		display: grid;
+		gap: var(--space-2);
+	}
+	.facts {
+		margin: 0;
+		display: grid;
+		gap: var(--space-4);
+	}
+	.facts dd {
+		margin: 0;
+	}
+	.table-wrap {
+		overflow-x: auto;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		background: var(--surface);
+		border: var(--border-width) solid var(--border);
+	}
+	th,
+	td {
+		text-align: left;
+		padding: var(--space-3) var(--space-4);
+		border-bottom: var(--border-width) solid var(--border);
+		vertical-align: top;
+	}
+	th {
+		background: var(--surface-2);
+		font-family: var(--font-mono);
+		font-size: var(--fs-label);
+		font-weight: 400;
+		color: var(--text-muted);
+	}
+	.steps {
+		list-style: decimal;
+		padding-left: var(--space-5);
+		display: grid;
+		gap: var(--space-2);
+	}
+	.list {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.results {
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-3);
+	}
+	@media (min-width: 48rem) {
+		.stats {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.facts {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

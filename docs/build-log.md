@@ -75,3 +75,42 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 - Iago supplied the real email and LinkedIn URL, which replaced the `TODO:` placeholders in the footer. The email is now a `mailto:` link. Click to copy comes with the home page in step 2.
 - Approved merges, in order: `phase-1-design`, then `phase-2a-foundation`, into `main`. This is the first time the branch-then-approve workflow ran start to finish.
 - TODO: 768px was never viewed by Claude. Covered only if Iago's desktop and phone review included a tablet width.
+
+## 2026-11-28, Phase 1 content step (branch `phase-1-content`)
+
+- **Paused the build after step 1.** The plan went from the design spec straight to building, and the content step was skipped. Iago caught it. When Claude planned step 2 (home page with real draft content), it had no real content to work from and had to ask Iago for the featured projects, numbers and timeline facts.
+- **Decision:** hold all build work and go back to content first. Iago wrote `docs/base-content.md` (version 0.1): sitemap, home copy, the 13-part case-study template, base content for 8 case studies, and the About page.
+- Nothing was built or merged during the pause. Step 2 stays unplanned until Iago approves the content.
+- Step 1 (foundation) was already approved and merged before the pause. See the Phase 2a step 1 entry.
+
+### Lesson for the case study
+- A design spec is not content. The pipeline needs a content step between design and build, or the build runs ahead of what the site has to say. Iago, as product owner, caught what Claude's plan did not.
+
+### Notes from Claude
+- The content file was first saved at the repo root. Claude moved it to `docs/base-content.md`, the same slip as with the design spec.
+- The file refers to `07_Portfolio_Case_Studies.md` as a source. That file is not in the repo, so Claude has not read it.
+- The file lists open `TODO:` items for facts Iago still has to supply (final Eurofest count, agent time data, paperless numbers, Find your Tune status, and more).
+
+## 2026-11-28, Vercel Authentication change (account setting)
+
+- **Approved by Iago:** turn off Vercel Authentication so the production URL is public.
+- **Before:** Vercel Authentication covered all deployments except custom domains, so the `.vercel.app` production URL asked for a Vercel login.
+- **Change made by Claude (Vercel MCP):** set protection scope to previews only. Not turned off completely.
+- **After, verified with curl:** `https://portfolio-iago-salomon-portfolio.vercel.app` and `/resume` return 200 with no login, and the page serves the current `main` build (title and footer email present). A branch preview URL (`portfolio-git-phase-1-content-...`) still returns 302 to Vercel login.
+- **Why previews only:** Iago's goal was a public production URL. Previews hold unreleased work and the workflow has Iago review them while signed in, so they stay protected. Claude chose the narrower setting and told Iago. TODO: Iago to say if previews should be public too.
+- **What is now public:** the Phase 2a step 1 foundation (nav, footer, placeholder home, `/resume` and `/build` placeholder pages) with Iago's email and LinkedIn in the footer.
+
+## 2026-11-28, Content prototype (branch `phase-1-content`)
+
+**This is a content prototype, not the final design.** It exists to see the real copy and structure on a real page. The layouts are simple on purpose and are meant to be replaced.
+
+- Planned first, waited for Iago's OK ("aprovec"), then built from `docs/base-content.md`.
+- **Home (`/`):** hero, 3 featured cards, More work list, engineer-to-product timeline, contact (footer).
+- **Eurofest case study (`/work/eurofest`):** the full 13-part template, written from the base content with no added facts. Case studies are stored in an Astro content collection (`src/content/case-studies/`), with a template page at `src/pages/work/[slug].astro`, so the content structure should outlive the prototype layout.
+- **Kept out on purpose:** animation, GSAP and Lenis, Unsplash images, click-to-copy email.
+- A slim banner on every page says "Content prototype. Not the final design." It is removed when the real design lands.
+- Only Eurofest has a case-study page. The other cards and rows show "draft pending" (cards) or plain text (rows) so nothing 404s.
+- **Visible TODOs on the pages (7 distinct items):** the trade-off for each of the 5 Eurofest decisions (the base content gives decisions but no trade-offs), 3 "What's next" items (final registration count, whether the show ran Sept 12, refunds processed automatically), 4 gallery assets (Tally analytics, Airtable board, Make scenario, eurofest.net before and after), and the email switch to hello@iagosalomon.com at launch.
+- Checks by Claude: build passes; no em dashes in src; screenshots reviewed at 375, 768 and 1440px for the home page and the Eurofest page (Eurofest at 768 viewed in full; the 375 and 1440 Eurofest shots were taken but not individually inspected). Not run: Lighthouse, keyboard walkthrough.
+- Flagged by Claude: the AI agents card says "2–4h → 25m", but the same base content says "20–30 min" for the weekly security check. The card was copied as written. TODO: Iago to pick one figure.
+- TODO: Iago to review the preview and approve. After approval, merge `phase-1-content` into `main` (this also brings the base content file and earlier log entries) and confirm the production URL.
