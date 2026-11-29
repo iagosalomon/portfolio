@@ -7,8 +7,8 @@ import { site } from '../data/site';
 		<div class="footer__contact">
 			<p class="label">contact</p>
 			<ul>
-				<li class="todo">{site.email}</li>
-				<li class="todo">{site.linkedin}</li>
+				<li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+				<li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
 				<li><a href="/resume">Resume</a></li>
 			</ul>
 		</div>

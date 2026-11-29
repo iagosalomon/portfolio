@@ -1,8 +1,8 @@
 // Site-wide details. Anything marked TODO is shown on the page as visible placeholder text.
 export const site = {
   name: 'Iago Salomon',
-  email: 'TODO: email',
-  linkedin: 'TODO: LinkedIn URL',
+  email: 'iago_salomon@hotmail.com',
+  linkedin: 'https://www.linkedin.com/in/iagosalomon',
   nav: [
     { label: 'Work', href: '/#work' },
     { label: 'About', href: '/#about' },
