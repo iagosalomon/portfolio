@@ -15,16 +15,20 @@ Source for the "how I built this" case study. One entry per session.
 - Built a placeholder home page: semantic HTML, visible focus state, no motion, no em dashes.
 - Added a "Git and deploy workflow" section to CLAUDE.md.
 - Committed and pushed to `main` on GitHub (`iagosalomon/portfolio`).
-- Created the Vercel project and deployed a preview.
+- Created the Vercel project `portfolio` (Hobby), linked to `iagosalomon/portfolio`, and deployed the placeholder. The build passed (READY in about 9 seconds).
+- Preview URL: https://portfolio-824uier81-iago-salomon-portfolio.vercel.app (alias: https://portfolio-iago-salomon-portfolio.vercel.app). Both sit behind Vercel login (team default deployment protection), so only a signed-in team member can open them.
 
 ### Setup hiccups
 1. Claude Code was installed but needed a PATH fix before it ran.
 2. Node.js was not installed. `node` was not on the PATH and no version manager was present, so the Astro scaffold could not run. Claude stopped, asked, and Iago chose to install Node with Homebrew.
+3. Vercel setup needed two approvals before the project could be created: the Vercel MCP connection had to be authorized for the team, and the Vercel GitHub integration had to be installed. Iago did both. He granted the GitHub app access to all repos instead of only this one. TODO: Iago to decide whether to narrow it to `iagosalomon/portfolio`.
 
 ### Decisions and why
 - **Install Node with Homebrew** (over fnm/nvm or a manual install): fastest path, and Iago chose it. Homebrew installed the current release (26.x), not LTS. Worth revisiting if a pinned version matters.
 - **Scaffold in a scratch folder, then copy in:** the repo was not empty, and this keeps CLAUDE.md and .git untouched.
 - **Vercel through the MCP tools, no CLI:** fewer local installs, per Iago.
+- **First deploy came from `main`, so Vercel marked it as a production deployment**, even though the tool called it a preview. It is only the placeholder and has no custom domain. Real previews start in Phase 1, when each change goes on its own branch.
+- **Left Vercel's default deployment protection on:** turning it off is an account setting, so it needs Iago's OK.
 - **Phase 0 pushed straight to `main`:** it is only a placeholder. From Phase 1 on, every change goes on its own branch and nothing merges without Iago's approval of the preview.
 
 ### Overruled by Iago
