@@ -190,3 +190,15 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 
 ### Backlog
 - Make the Sheni's website work its own full case study (after the mockups).
+
+## 2026-11-28, Preview v1.1 from Iago's phone review (branch `preview-v1`)
+
+- **Source:** Iago reviewed the live preview pages on his own phone and replaced `public/preview/index.html` and `public/preview/eurofest.html` with **v1.1**.
+- **What changed in v1.1** (per Iago):
+  - Mobile hero fix.
+  - On mobile, work rows open on scroll.
+  - On mobile, the step text sits inside the steps.
+  - Lenis smooth scroll and eased motion.
+- **Claude did not write or edit the preview files.** Claude committed them as supplied. Both still carry `noindex`, contain no em dashes, and keep the `prefers-reduced-motion` guard around Lenis (checked by reading the code, not by running it).
+- **Process:** committed on `preview-v1` and pushed so Vercel builds a preview. The merge into `main` waits for Iago's approval of that preview.
+- **Note from Claude:** v1.1 loads Lenis from `unpkg.com` (`lenis@1`, not pinned to an exact version), and it is a third-party script on a public page. Fine for a noindexed preview. TODO: in the Astro build, use the `lenis` npm package (already installed) and self-host fonts.
