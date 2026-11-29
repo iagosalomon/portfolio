@@ -35,4 +35,29 @@ Source for the "how I built this" case study. One entry per session.
 - Nothing overruled. Iago answered the plan's open questions (push to main, Vercel project approved, provisional end time) and chose Node option 1.
 
 ### Parallel agents
-- None this session.
+- 6:16 pm, first parallel run: 2 research agents (here) + Claude Code building (Mac).
+- That is three AI workstreams running at once while Iago directs. This is the core of the case study.
+- TODO: record what the 2 research agents were asked to research and what came back.
+
+## 2026-11-28, Phase 1: design direction
+
+- **Start and end time:** TODO: Iago to confirm.
+
+### What was done
+- Two research agents ran in parallel while Claude built Phase 0 (see the 6:16 pm entry above).
+- Iago reviewed a moodboard and picked variant 2, purple-tinted black.
+- Iago added `docs/design-spec.md` with the approved direction: colour tokens, type, spacing, page layouts, motion patterns, two signature moments, and a six-step build order for Phase 2a.
+- The spec was committed on its own branch, `phase-1-design`, instead of `main`, following the new workflow in CLAUDE.md.
+
+### Decisions and why
+- **Purple-tinted black (variant 2):** chosen by Iago. Purple works as a highlighter, so it only marks numbers, labels, links, focus states and the diagrams.
+- **Anti-goals set in the spec:** no neon, glows, gradients, glassmorphism or particle backgrounds. The reason given: they push the look toward crypto or gaming.
+
+### Overruled by Iago
+- Nothing overruled.
+
+### Parallel agents
+- 2 research agents ran in parallel with the Phase 0 build. TODO: record what they researched and what came back.
+
+### Housekeeping
+- The spec was first saved at the repo root as `design-spec.md`. Claude moved it to `docs/design-spec.md`, where Iago said it would be.
