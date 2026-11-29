@@ -1,121 +1,162 @@
-# Design spec: Iago Salomon portfolio
-Phase 1 output. Claude Code builds from this file. Approved direction: **purple-tinted black** (variant 2), chosen by Iago on Nov 28, 2026.
+# Design spec v2: Iago Salomon portfolio
+Replaces v1. Decided by Iago on Nov 28, 2026, after reviewing prototypes. v1 (purple-tinted black, lavender text, mono labels) was rejected because it read like a code editor, not a website.
 
-## Feel
-Minimal, smooth, premium and calm. Dark, with purple used like a highlighter: it always means "look here." Results come first. Reference level: Joffrey Spitzer (restraint, line reveals, quiet transitions) and Gabriel Contassot (clip reveals, colour wipe).
+## Design language: loud voice, quiet details
+- **Loud:** the hero, the work selector and the timeline finale. Big type, your photo, solid purple fields, real motion.
+- **Quiet:** everything else. Short lines, generous space, few borders, no decoration.
+- **Personality first:** "this is who I am" is the first thing a visitor feels (reference: Dennis Snellenberg's hero).
+- **Numbers are the loudest text** on any page that has them.
+- **Anti-goals:** code-editor look (mono everywhere, hairline boxes, pill chips, lavender text on black), neon, glows, gradients, glassmorphism.
 
-**Anti-goals:** no neon, no glows, no gradients, no glassmorphism, no particle backgrounds. Those push purple-on-black toward a crypto or gaming look. If an effect doesn't explain something, cut it.
+## Colour
+Two modes. Home and case-study headers are **dark and electric**; case-study bodies are **light and editorial**.
 
----
-
-## Colour tokens
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#0B0A10` | Page background (near-black with a violet cast) |
-| `--surface` | `#17122A` | Cards, metric blocks, tables |
-| `--surface-2` | `#1F1838` | Hover state of cards, table header row |
-| `--border` | `#2E2450` | Hairlines, card borders (1px or 0.5px) |
-| `--text` | `#EEEAF7` | Headings and body text |
-| `--text-muted` | `#9F96B8` | Secondary text, labels, captions |
-| `--accent` | `#C4B5FD` | Metrics, links, mono labels, active states, diagram strokes |
-| `--accent-strong` | `#8B5CF6` | Focus rings, button backgrounds (with `--bg` text), the wipe transition |
+| `--black` | `#0A0A0A` | Home background, case-study header, footer |
+| `--white` | `#FFFFFF` | Text on black and on purple |
+| `--grey-on-black` | `#CFCFCF` | Secondary text on black |
+| `--line-dark` | `#222222` | Dividers on black |
+| `--purple` | `#7C3AED` | Solid fields: open work row, primary buttons, timeline finale, page-transition wipe |
+| `--purple-light` | `#A78BFA` | Purple text on black (numbers, the rotating role word) |
+| `--paper` | `#F4F1EC` | Case-study body background, light sections |
+| `--ink` | `#0A0A0A` | Text on paper |
+| `--grey-on-paper` | `#4A4A4A` | Secondary text on paper |
+| `--line-light` | `#DDD8CF` | Dividers on paper |
+| `--purple-deep` | `#6D28D9` | Purple text and buttons on paper (numbers, links) |
 
 Rules:
-- Body text is always `--text` or `--text-muted`, never purple.
-- Purple appears on: headline numbers, mono labels, links, focus states, the pipeline diagram and the funnel. Nothing else.
-- All text must meet WCAG AA. `--text` and `--accent` on `--bg` and `--surface` pass comfortably; check `--text-muted` on `--surface-2` if used there.
+- Purple is a **field or a number**, never body text.
+- Solid `--purple` blocks are reserved for key moments (open row, buttons, timeline finale). If everything is purple, nothing is.
+- All pairs meet WCAG AA: white on `--purple` ~6:1, `--purple-light` on black ~7:1, `--purple-deep` on paper ~6.5:1.
 
-## Typography
+## Type
 | Role | Font | Notes |
 |---|---|---|
-| UI and body | Geist (400, 500) | Self-host via `@fontsource` or the `geist` package; `font-display: swap` |
-| Big numbers and occasional display | Instrument Serif (400) | Used for metrics like "22 → 42"; italic allowed for one word of emphasis in the hero |
-| Labels, tags, code-style metadata | JetBrains Mono (400) | Small sizes only; lowercase, e.g. `eurofest / 5 days` |
+| Display, UI and body | **Inter Tight** (400, 500) | Tight tracking on big sizes (−2% to −4%) |
+| Numbers and occasional italic emphasis | **Instrument Serif** (regular, italic) | All metrics like "22 → 42" |
+| Labels | Inter Tight, small | **Mono is retired** except where code is literally shown (e.g. the "engineer" hero background) |
 
-Type scale (fluid with `clamp()`, mobile → desktop):
-| Token | Size | Line height | Use |
-|---|---|---|---|
-| `--fs-hero` | 40px → 72px | 1.05 | Home hero line |
-| `--fs-h1` | 34px → 56px | 1.1 | Case-study title |
-| `--fs-metric` | 44px → 80px | 1.0 | Instrument Serif numbers |
-| `--fs-h2` | 24px → 32px | 1.2 | Section headings |
-| `--fs-body` | 17px → 19px | 1.6 | Body copy, max 68ch |
-| `--fs-small` | 14px | 1.5 | Captions |
-| `--fs-label` | 12px | 1.4 | Mono labels |
+| Token | Size (mobile → desktop) | Use |
+|---|---|---|
+| `--fs-name` | 64px → 200px | Your name in the hero, edge to edge |
+| `--fs-h1` | 40px → 72px | Case-study title |
+| `--fs-row` | 28px → 56px | Work selector row titles |
+| `--fs-metric` | 40px → 88px | Instrument Serif numbers |
+| `--fs-h2` | 26px → 36px | Section headings |
+| `--fs-body` | 17px → 19px | Body, max 68ch |
+| `--fs-small` | 14px | Captions, meta |
 
-Weights: 400 and 500 only. Sentence case everywhere.
+Weights 400 and 500. Sentence case, except your name.
 
-## Spacing, grid, shape
-- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Section gaps 96 → 128 desktop, 64 mobile.
-- Grid: 12 columns, max width 1280px, 24px gutters desktop; 4 columns, 20px margins mobile.
-- Radius: 10px cards, 6px small elements, 999px pills only for tags.
-- Borders: 1px `--border`. No shadows.
+## Spacing and shape
+- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192.
+- Max width 1440px; the hero name runs edge to edge.
+- Radius: 999px on buttons (pill), 12px on images and cards. No shadows. Borders only as dividers between rows.
 
 ---
 
-## Pages
+## Home page (dark)
 
-### Home (`/`)
-1. **Nav:** name left, links right (Work, About, Resume, Contact). Mono, small. Sticky, background `--bg` at 85% with no blur.
-2. **Hero:** mono label `product + ai implementation`, then the positioning line in `--fs-hero`: "I connect business problems, people and tools, including AI, into systems that work." Under it, one line on who I am and where I'm headed. Two links: View work, Download resume.
-3. **Featured work:** 3 case cards, stacked full width on mobile, 3 across (or 1 large + 2) on desktop. Each card: Instrument Serif metric in `--accent`, mono label, title, one-line summary, "Read case study →".
-4. **Engineer to product:** short story block. Itaú, CI&T / J&J, Apple Developer Academy, Sheni's. A simple horizontal timeline on desktop, vertical on mobile.
-5. **Also built:** compact rows for phase 2 work and the cloud migration (title, one line, mono tag).
-6. **Contact:** email (click to copy), LinkedIn, resume. Footer note: "Built with Claude Code. Read how →" linking to `/build`.
+### 1. Hero: "you stay, the world changes"
+- Full-bleed hero. **A cut-out photo of Iago** (background removed) stays fixed.
+- Behind him, background scenes cycle every ~2.5s with a crossfade or wipe: **engineer → designer → operator → AI builder** (words to confirm). Real material where possible: code or a Make scenario, Figma/Webflow work, the shop floor or dyno, the agent flow. Unsplash fills gaps.
+- Your name huge in white. Under it, the rotating role word in `--purple-light`, synced with the background, then the positioning line: "I connect business problems, people and tools, including AI, into systems that work."
+- Text never moves while scenes change (5-second read).
+- On load, the name rises in line by line.
+- Reduced motion: one static scene, no cycling. Mobile: photo crops to upper body, name scales down, cycling continues.
+- **Needs:** photo shoot (waist-up, good light, plain contrasting background, 10 to 20 takes).
 
-### Case study (`/work/<slug>`)
-Follows the case-study shape in CLAUDE.md.
-1. **Header:** mono breadcrumb, H1 that contains the headline number where possible, one-line summary.
-2. **Stat row:** 2 to 3 metrics in `--surface` cards (Instrument Serif number + mono label).
-3. **Facts block:** key-value list: Role, When, Built in, Tools, Team.
-4. **Sticky section index** on desktop (left column, mono, current section in `--accent`). Hidden on mobile; replaced by a thin reading-progress line under the nav.
-5. Body sections with outcome-first subheads.
-6. **Decisions and trade-offs:** a real `<table>`, `--surface` background, header row `--surface-2`.
-7. **What I built:** the pipeline diagram (see signature moments).
-8. **Results:** the funnel or before/after visual.
-9. **Next case** teaser at the bottom.
+### 2. Work selector: rows that open
+- Big rows: number, title, headline metric always visible.
+- Hover, focus or tap opens one row at a time. The open row becomes a solid `--purple` field with white text and shows: a meta line (role · when · built in), a two-sentence story, tools as plain text, an **"Open case study →"** button (black pill), and a **live mini-visual** unique to each project:
+  - Eurofest: bars grow 22 → 29 → 42
+  - AI agents: a bar shrinks from hours to minutes
+  - Website/SEO: score counts 65 → 100
+  - Others: defined per case study
+- Height animates smoothly; other rows make room. Keyboard: Tab focuses a row, Enter opens it.
+- Optional later: list/grid toggle with a Flip morph (Joffrey Spitzer).
 
-Numbers are always live HTML text (never images), with the final value in the markup.
+### 3. Timeline: how I got here
+- Vertical timeline: year on the left, one milestone per row, short plain copy.
+- **Three skill meters (tech, design, business)** pinned at the top of the section fill as milestones light up on scroll. Each milestone is tagged with the skills it built. Meters show no numbers.
+- **Finale:** a solid `--purple` card lights up: "Product + AI implementation. Tech + design + business. This is who I am."
+- Milestones: 2018 CS degree · 2019 Apple Developer Academy · 2020 Itaú · 2022 CI&T / J&J · 2023 Brazil → Calgary (`TODO:` confirm in or out) · 2024 SAIT UX · 2024 Sheni's (`TODO:` confirm years)
+- Reduced motion: everything lit, meters full.
+
+### 4. Contact
+- A big closing line, quiet links (email click-to-copy, LinkedIn, resume). Footer: "Built with Claude Code. Read how →"
+
+---
+
+## Case-study pages (dark header, light sheet)
+Wireframe approved Nov 28, 2026.
+
+1. **Nav + identity line** (`--black`): "Iago Salomon · Product + AI" for direct-link visitors.
+2. **Header** (`--black`): breadcrumb + date, H1 with the headline number in it (Instrument Serif, `--purple-light`), one-line summary.
+3. **Stat row:** 2 to 3 numbers that count up once. This is the morph target when a home-page row opens into the case study.
+4. **The sheet** (`--paper`, 24px top radius): slides up over the header (see motion). Inside it:
+   - Sticky section index on the left (desktop); current section in `--purple-deep`. Mobile: a thin progress line under the nav.
+   - Facts block (role, when, built in, tools)
+   - Context, problem, what I found: outcome-first subheads, evidence (screenshot + key numbers) beside the text
+   - Decisions and trade-offs: a real table; on mobile each row becomes a card
+   - What I built: **signature 1**, the pinned pipeline
+   - Results: **signature 2**, the funnel or before/after visual
+   - What I learned: **big pull-quote lines** (Instrument Serif), quotable in interviews
+   - What's next
+   - Gallery: screenshots and artifacts, click to enlarge
+5. **Contact** (`--black`, revealed as the sheet lifts away): "Want this kind of thinking on your team?" + Email me (purple pill), LinkedIn, Resume.
+6. **Next case:** styled like a home-page work row and opens the same way, so the site feels like one system.
+
+Smaller case studies skip sections they don't need; the order never changes.
 
 ---
 
 ## Motion
-Libraries: GSAP (SplitText, ScrollTrigger, DrawSVG, Flip as needed), Lenis, Astro view transitions with `<ClientRouter />`.
-
 | Pattern | Spec |
 |---|---|
-| Heading reveal | SplitText `type: "lines", mask: "lines"`; from `yPercent: 100`; 0.9s; stagger 0.08; `expo.out`. Run after `document.fonts.ready`. `aria: "auto"`. |
-| Content fade-up | 24px rise + opacity, 0.6s, `power2.out`, triggered at `top 85%`, once. |
-| Image and screenshot reveal | `clip-path: inset(100% 0 0 0)` → `inset(0)`, inner image scale 1.15 → 1, scrubbed. |
-| Page transition | Card on home morphs into the case-study header via `transition:name`. Fallback: a `--accent-strong` block wipes up (0.5s `power3.in`), swap, wipes away. |
-| Metric counters | Proxy object tween, `snap: 1`, 1.4s `power2.out`, once at `top 80%`. Final values already in HTML. |
-| Link hover | Underline draws left to right, 0.3s. |
-| Smooth scroll | Lenis synced to ScrollTrigger via the GSAP ticker, `lagSmoothing(0)`. |
+| Name and heading reveal | SplitText lines, masked, from `yPercent: 100`, 0.9s, stagger 0.08, `expo.out`, after fonts load |
+| Hero scenes | Crossfade or clip-path wipe, 0.7s, every ~2.5s; role word swaps in sync |
+| Work row open | Height + colour transition 0.5s `power3.out`; mini-visual starts after the row opens |
+| Number counters | Proxy tween, `snap: 1`, 1.2 to 1.4s `power2.out`; final values in the HTML |
+| Timeline | Scroll-linked: milestone lights at `top 70%`; meters ease to new width over 0.6s; finale at section end |
+| Page transition | Home row morphs into the case-study header (`transition:name`), or a `--purple` wipe |
+| Signature (case study) | Pipeline draws itself on scroll (DrawSVG); Eurofest funnel counts up |
 
-Durations stay between 0.3s and 1.4s. One easing family per pattern. Nothing loops.
+### The sheet slide-over (case studies)
+- The dark header is pinned. As you scroll, the `--paper` sheet slides up over it with 24px rounded top corners.
+- Underneath, the header scales to 0.92 and fades to ~0.35 opacity, scrubbed to scroll, so it feels tucked away.
+- At the end, the sheet scrolls off the top and reveals the pinned dark contact section underneath (reveal-footer pattern).
+- Mobile: same effect, lighter (no scale, fade only). Reduced motion: a normal page with no pinning.
 
-### Signature moments
-1. **Pipeline that draws itself** (Eurofest "What I built", reusable for AI agents): the section pins on desktop; as you scroll, each step lights up in order (Free application → Owner approves → Invoice sent → Paid → Confirmation) and DrawSVG draws the connector between them in `--accent`. Steps use `--surface` cards. Mobile: no pin, a stacked list with static connectors.
-2. **Funnel counter** (Eurofest results): three bars for Aug 19 / Aug 20 / Aug 24 grow to 22, 29, 42 while the numbers count up. Bars in `--accent` at decreasing opacity.
+### Motion all around (every section moves, nothing waits on it)
+| Where | Motion |
+|---|---|
+| Nav | Hides on scroll down, returns on scroll up |
+| Section subheads | Masked line reveal |
+| Body paragraphs | 16px fade-up, small stagger |
+| Facts block | Items cascade in, 0.05s stagger |
+| Evidence screenshots | Clip-path reveal, inner scale 1.1 → 1 |
+| Key numbers in text | Count up once on entry |
+| Decisions table | Rows cascade in top to bottom |
+| Sticky index | Active item slides a purple marker to the current section |
+| Pull quotes | Word-by-word reveal, scrubbed to scroll |
+| Gallery | Staggered clip reveals; enlarge with a Flip zoom |
+| Buttons and links | Underline draws in; pills fill purple from left on hover |
+| Next case | Opens like a home-page row on hover |
+| Custom cursor (desktop only, optional) | A small dot that grows into "Open" over work rows and next-case links |
 
-### Reduced motion and mobile
-- Wrap all motion in `gsap.matchMedia()`. Under `prefers-reduced-motion: reduce`: no smooth scroll, no pins, no counters (final numbers shown), headings appear with a simple 0.2s fade or instantly.
-- Under 768px: no pinning, lighter reveals, no hover-only information.
-- Astro lifecycle: init on `astro:page-load`, kill ScrollTriggers and revert SplitText on `astro:before-swap`, scope with `gsap.context()`.
+Rule: motion supports reading. Content is always readable within ~0.6s, nothing loops (except the hero scenes), and everything collapses to instant under reduced motion.
 
----
+### Hero photo rule
+The hero cutout wears all black, so scenes behind it are **never pure black**: they stay mid-tone or purple-tinted so the silhouette reads. Placeholder cutout made Nov 28 from Iago's photo (background removed); in the repo under `src/assets/hero/`. Replace with the real shoot later.
+
+Reduced motion, mobile and Astro lifecycle rules are unchanged from v1: `gsap.matchMedia()`, no pinning under 768px, init on `astro:page-load`, clean up on `astro:before-swap`.
 
 ## Accessibility and performance
-- Semantic landmarks, one H1 per page, skip link, visible focus ring (2px `--accent-strong`, 2px offset).
-- Lighthouse 95+ on all four scores. Fonts subset and preloaded. Images in AVIF/WebP with width and height set. GSAP plugins imported only on pages that use them.
-- Test at 375px, 768px and 1440px.
+Unchanged: semantic HTML, skip link, visible focus ring (2px `--purple`), Lighthouse 95+, test at 375 / 768 / 1440px. Hero scene images must be compressed (AVIF/WebP) and preloaded one ahead.
 
-## Build order for Phase 2a
-1. Tokens file, fonts, base layout, nav, footer
-2. Home page with real draft content
-3. Case-study template with the Eurofest draft
-4. Motion layer: reveals, transitions, counters
-5. Signature pipeline and funnel
-6. Reduced-motion and mobile pass
-
-Each step on its own branch with a Vercel preview, approved by Iago before merge.
+## Status
+- Approved: design language, colour (1 + 2 mix), type, hero concept, work rows v2, timeline, case-study wireframe, sheet slide-over, motion all around.
+- Next: high-fidelity mockups (home + Eurofest case study, desktop + mobile) → motion prototype → build.
+- Build is on hold until the mockups are approved.
