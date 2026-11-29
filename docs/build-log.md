@@ -61,3 +61,11 @@ Source for the "how I built this" case study. One entry per session.
 
 ### Housekeeping
 - The spec was first saved at the repo root as `design-spec.md`. Claude moved it to `docs/design-spec.md`, where Iago said it would be.
+
+## 2026-11-28, Phase 2a step 1: foundation (branch `phase-2a-foundation`)
+
+- Planned first, waited for Iago's OK, then built: tokens from the spec, self-hosted fonts (Geist, Instrument Serif, JetBrains Mono via `@fontsource`), base layout, sticky nav, footer, and a placeholder home page.
+- Iago's answers to the plan: create placeholder pages for links that do not exist yet (`/resume`, `/build`), and show contact details as visible `TODO:` text for now.
+- Checks run by Claude: build passes; contrast computed for every text and background pair (lowest is 4.66:1 for `--bg` on `--accent-strong`, all AA); viewed at 375px and 1440px.
+- Caught in review: the nav was too wide at 375px, so mobile nav type and gaps were tightened.
+- TODO: Iago to review the preview URL and approve before merge. 768px not yet viewed by Claude.

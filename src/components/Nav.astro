@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+---
+
+<header class="nav">
+	<nav class="container nav__inner" aria-label="Main">
+		<a class="nav__name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+		<ul class="nav__links">
+			{
+				site.nav.map((item) => (
+					<li>
+						<a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<style>
+	.nav {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: color-mix(in srgb, var(--bg) 85%, transparent);
+		border-bottom: var(--border-width) solid var(--border);
+	}
+	.nav__inner {
+		min-height: var(--nav-height);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		font-family: var(--font-mono);
+		font-size: var(--fs-small);
+	}
+	.nav__name {
+		color: var(--text);
+		white-space: nowrap;
+	}
+	.nav__links {
+		display: flex;
+		gap: var(--space-4);
+	}
+	.nav a[aria-current='page'] {
+		color: var(--accent);
+	}
+	@media (max-width: 30rem) {
+		.nav__inner {
+			font-size: 0.8125rem;
+			gap: var(--space-3);
+		}
+		.nav__links {
+			gap: var(--space-3);
+		}
+	}
+	@media (min-width: 48rem) {
+		.nav__links {
+			gap: var(--space-6);
+		}
+	}
+</style>

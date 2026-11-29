@@ -1,0 +1,48 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="footer" id="contact">
+	<div class="container footer__inner">
+		<div class="footer__contact">
+			<p class="label">contact</p>
+			<ul>
+				<li class="todo">{site.email}</li>
+				<li class="todo">{site.linkedin}</li>
+				<li><a href="/resume">Resume</a></li>
+			</ul>
+		</div>
+		<p class="footer__note muted">Built with Claude Code. <a href="/build">Read how →</a></p>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		margin-top: var(--section-gap);
+		border-top: var(--border-width) solid var(--border);
+		padding-block: var(--space-7);
+	}
+	.footer__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-6);
+	}
+	.footer__contact ul {
+		margin-top: var(--space-3);
+		display: grid;
+		gap: var(--space-2);
+		font-size: var(--fs-small);
+		line-height: var(--lh-small);
+	}
+	.footer__note {
+		font-size: var(--fs-small);
+		line-height: var(--lh-small);
+	}
+	@media (min-width: 48rem) {
+		.footer__inner {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: flex-end;
+		}
+	}
+</style>
