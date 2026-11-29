@@ -37,7 +37,7 @@ Source for the "how I built this" case study. One entry per session.
 ### Parallel agents
 - 6:16 pm, first parallel run: 2 research agents (here) + Claude Code building (Mac).
 - That is three AI workstreams running at once while Iago directs. This is the core of the case study.
-- TODO: record what the 2 research agents were asked to research and what came back.
+- What the 2 research agents did and found is recorded in the Phase 1 entry below.
 
 ## 2026-11-28, Phase 1: design direction
 
@@ -54,10 +54,24 @@ Source for the "how I built this" case study. One entry per session.
 - **Anti-goals set in the spec:** no neon, glows, gradients, glassmorphism or particle backgrounds. The reason given: they push the look toward crypto or gaming.
 
 ### Overruled by Iago
-- Nothing overruled.
+- Iago saw 3 purple variants and picked variant 2 (purple-tinted black) over Claude's recommendation, variant 1.
 
 ### Parallel agents
-- 2 research agents ran in parallel with the Phase 0 build. TODO: record what they researched and what came back.
+Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in parallel with Phase 0 here:
+- Agent A (homepage references): reviewed 14 portfolios (Awwwards, Codrops, PM/product designer sites, e.g. Joffrey Spitzer, Gabriel Contassot, Simon Pan, David Paulsson). Grouped into 3 directions: editorial light, dark technical, warm minimal. About 63 tool calls, 4.7 min.
+- Agent B (case-study pages + motion): reviewed 10 case-study pages (Stripe, Notion, Linear, Retool customer stories and studio sites) and 13 motion techniques with sources. Key finding: none of the customer-story pages animate their numbers or draw their diagrams, which is our opening for the signature moments. Confirmed GSAP is free, including SplitText and DrawSVG. About 68 tool calls, 4.4 min.
+- Claude turned both into a moodboard (3 directions + a hybrid). Iago liked purple and black, saw 3 purple variants, and picked variant 2 (purple-tinted black) over Claude's recommendation (variant 1).
 
 ### Housekeeping
 - The spec was first saved at the repo root as `design-spec.md`. Claude moved it to `docs/design-spec.md`, where Iago said it would be.
+
+## 2026-11-28, Phase 2a step 1: foundation (branch `phase-2a-foundation`)
+
+- Planned first, waited for Iago's OK, then built: tokens from the spec, self-hosted fonts (Geist, Instrument Serif, JetBrains Mono via `@fontsource`), base layout, sticky nav, footer, and a placeholder home page.
+- Iago's answers to the plan: create placeholder pages for links that do not exist yet (`/resume`, `/build`), and show contact details as visible `TODO:` text for now.
+- Checks run by Claude: build passes; contrast computed for every text and background pair (lowest is 4.66:1 for `--bg` on `--accent-strong`, all AA); viewed at 375px and 1440px.
+- Caught in review: the nav was too wide at 375px, so mobile nav type and gaps were tightened.
+- Iago reviewed the preview on desktop, phone and keyboard and approved it. This covers the checks Claude could not run itself (real phone, keyboard walkthrough). No changes requested.
+- Iago supplied the real email and LinkedIn URL, which replaced the `TODO:` placeholders in the footer. The email is now a `mailto:` link. Click to copy comes with the home page in step 2.
+- Approved merges, in order: `phase-1-design`, then `phase-2a-foundation`, into `main`. This is the first time the branch-then-approve workflow ran start to finish.
+- TODO: 768px was never viewed by Claude. Covered only if Iago's desktop and phone review included a tablet width.

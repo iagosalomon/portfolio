@@ -1,20 +1,79 @@
-/* Design tokens: the single source for fonts, colours and spacing. */
+/* Design tokens: the single source for colour, type, spacing and shape.
+   Values come from docs/design-spec.md. Components must not hard-code values. */
 :root {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Colour */
+  --bg: #0b0a10;
+  --surface: #17122a;
+  --surface-2: #1f1838;
+  --border: #2e2450;
+  --text: #eeeaf7;
+  --text-muted: #9f96b8;
+  --accent: #c4b5fd;
+  --accent-strong: #8b5cf6;
 
-  --color-bg: #fafaf8;
-  --color-text: #141414;
-  --color-muted: #55554f;
-  --color-accent: #1a4fd6;
-  --color-focus: #1a4fd6;
+  /* Fonts */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
-  --space-5: 4rem;
+  /* Type scale: mobile to desktop (375px to 1440px) */
+  --fs-hero: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+  --fs-h1: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+  --fs-metric: clamp(2.75rem, 1.8rem + 4vw, 5rem);
+  --fs-h2: clamp(1.5rem, 1.3rem + 0.85vw, 2rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
 
-  --text-base: 1.125rem;
-  --text-xl: clamp(2.25rem, 8vw, 4.5rem);
-  --measure: 36rem;
+  --lh-hero: 1.05;
+  --lh-h1: 1.1;
+  --lh-metric: 1;
+  --lh-h2: 1.2;
+  --lh-body: 1.6;
+  --lh-small: 1.5;
+  --lh-label: 1.4;
+
+  --measure: 68ch;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-gap: var(--space-8);
+
+  /* Grid */
+  --grid-max: 80rem;
+  --gutter: 1.25rem;
+
+  /* Shape */
+  --radius-card: 10px;
+  --radius-small: 6px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* Layout */
+  --nav-height: 3.5rem;
+  --focus-ring: 2px solid var(--accent-strong);
+  --focus-offset: 2px;
+  --dur-link: 0.3s;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 1.5rem;
+    --section-gap: var(--space-9);
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --section-gap: var(--space-10);
+  }
 }
