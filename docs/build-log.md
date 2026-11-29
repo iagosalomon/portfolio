@@ -90,3 +90,12 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 - The content file was first saved at the repo root. Claude moved it to `docs/base-content.md`, the same slip as with the design spec.
 - The file refers to `07_Portfolio_Case_Studies.md` as a source. That file is not in the repo, so Claude has not read it.
 - The file lists open `TODO:` items for facts Iago still has to supply (final Eurofest count, agent time data, paperless numbers, Find your Tune status, and more).
+
+## 2026-11-28, Vercel Authentication change (account setting)
+
+- **Approved by Iago:** turn off Vercel Authentication so the production URL is public.
+- **Before:** Vercel Authentication covered all deployments except custom domains, so the `.vercel.app` production URL asked for a Vercel login.
+- **Change made by Claude (Vercel MCP):** set protection scope to previews only. Not turned off completely.
+- **After, verified with curl:** `https://portfolio-iago-salomon-portfolio.vercel.app` and `/resume` return 200 with no login, and the page serves the current `main` build (title and footer email present). A branch preview URL (`portfolio-git-phase-1-content-...`) still returns 302 to Vercel login.
+- **Why previews only:** Iago's goal was a public production URL. Previews hold unreleased work and the workflow has Iago review them while signed in, so they stay protected. Claude chose the narrower setting and told Iago. TODO: Iago to say if previews should be public too.
+- **What is now public:** the Phase 2a step 1 foundation (nav, footer, placeholder home, `/resume` and `/build` placeholder pages) with Iago's email and LinkedIn in the footer.
