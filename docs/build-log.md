@@ -114,3 +114,9 @@ Phase 1 research, 6:16 to 6:21 pm, two agents run from the Claude.ai chat, in pa
 - Checks by Claude: build passes; no em dashes in src; screenshots reviewed at 375, 768 and 1440px for the home page and the Eurofest page (Eurofest at 768 viewed in full; the 375 and 1440 Eurofest shots were taken but not individually inspected). Not run: Lighthouse, keyboard walkthrough.
 - Flagged by Claude: the AI agents card says "2–4h → 25m", but the same base content says "20–30 min" for the weekly security check. The card was copied as written. TODO: Iago to pick one figure.
 - TODO: Iago to review the preview and approve. After approval, merge `phase-1-content` into `main` (this also brings the base content file and earlier log entries) and confirm the production URL.
+
+### Prototype pushed to production
+- Iago said "push this to production url". Claude merged `phase-1-content` into `main` (`27f8bec`, no-ff), built locally, and pushed. Vercel deployed it as production.
+- Verified with curl: `https://portfolio-iago-salomon-portfolio.vercel.app` and `/work/eurofest` return 200, and the home page shows the prototype banner and the hero line.
+- Iago's instruction came before an explicit "preview approved" and before answering the open "2–4h vs 20–30 min" question. Claude treated the instruction as the approval and shipped. The unresolved figure is therefore public as written. TODO: Iago to pick one.
+- Public now: the content prototype with its visible `TODO:` items and the "Content prototype. Not the final design." banner.
