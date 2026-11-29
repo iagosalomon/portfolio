@@ -1,0 +1,66 @@
+---
+import '../styles/tokens.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="Iago Salomon's portfolio, built in public with Claude Code. Work in progress." />
+		<title>Iago Salomon | Portfolio in progress</title>
+	</head>
+	<body>
+		<main>
+			<p class="eyebrow">Iago Salomon</p>
+			<h1>Portfolio in progress.</h1>
+			<p>
+				This site is built in public with Claude Code. I decide, Claude drafts and ships, and every
+				step is logged.
+			</p>
+			<p>Phase 0 is a placeholder. The real site comes next.</p>
+		</main>
+	</body>
+</html>
+
+<style>
+	body {
+		margin: 0;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-family: var(--font-sans);
+		font-size: var(--text-base);
+		line-height: 1.6;
+	}
+	main {
+		max-width: var(--measure);
+		min-height: 100svh;
+		box-sizing: border-box;
+		margin: 0 auto;
+		padding: var(--space-5) var(--space-3);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: var(--space-2);
+	}
+	h1 {
+		margin: 0;
+		font-size: var(--text-xl);
+		line-height: 1.05;
+	}
+	p {
+		margin: 0;
+	}
+	.eyebrow {
+		color: var(--color-muted);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		font-size: 0.875rem;
+	}
+	:focus-visible {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 3px;
+	}
+</style>

@@ -60,3 +60,9 @@ Every case study follows the same order:
 - `npm run dev` local dev server
 - `npm run build` production build
 - `npm run preview` preview the build locally
+
+## Git and deploy workflow
+- Phase 0 (placeholder only) was pushed straight to `main`. That was a one-time exception.
+- From Phase 1 on, every change goes on its own branch (`phase-1-...`, `fix-...`). Pushing the branch makes Vercel create a preview URL.
+- Nothing merges to `main` without Iago's approval of the preview, in chat.
+- Never push to `main` directly after Phase 0.

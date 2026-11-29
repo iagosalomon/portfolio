@@ -1,0 +1,20 @@
+/* Design tokens: the single source for fonts, colours and spacing. */
+:root {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-bg: #fafaf8;
+  --color-text: #141414;
+  --color-muted: #55554f;
+  --color-accent: #1a4fd6;
+  --color-focus: #1a4fd6;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+
+  --text-base: 1.125rem;
+  --text-xl: clamp(2.25rem, 8vw, 4.5rem);
+  --measure: 36rem;
+}
