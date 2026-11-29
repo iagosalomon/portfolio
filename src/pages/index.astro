@@ -1,26 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
+import { home } from '../data/home';
 ---
 
 <Base
-	title="Iago Salomon | Portfolio in progress"
-	description="Iago Salomon's portfolio, built in public with Claude Code. Work in progress."
+	title="Iago Salomon | Product + AI implementation"
+	description="Iago Salomon connects business problems, people and tools, including AI, into systems that work."
 >
 	<section class="container hero">
-		<p class="label">product + ai implementation</p>
-		<h1>Portfolio in progress.</h1>
-		<p class="muted">
-			This site is built in public with Claude Code. I decide, Claude drafts and ships, and every
-			step is logged.
+		<p class="label">{home.hero.label}</p>
+		<h1>{home.hero.headline}</h1>
+		<p class="muted">{home.hero.subline}</p>
+		<p class="actions">
+			<a href="#work">View work</a>
+			<a href="/resume">Download resume</a>
 		</p>
 	</section>
-	<section class="container placeholder" id="work">
-		<h2>Work</h2>
-		<p class="todo">TODO: featured case studies arrive in step 2.</p>
+
+	<section class="container block" id="work" aria-labelledby="work-h">
+		<h2 id="work-h">Featured work</h2>
+		<ul class="cards">
+			{
+				home.featured.map((c) => (
+					<li class="card">
+						<p class="metric">{c.metric}</p>
+						<p class="label">{c.label}</p>
+						<h3>{c.title}</h3>
+						<p class="muted">{c.oneLiner}</p>
+						{c.href ? (
+							<a href={c.href}>Read case study →</a>
+						) : (
+							<p class="label pending">draft pending</p>
+						)}
+					</li>
+				))
+			}
+		</ul>
 	</section>
-	<section class="container placeholder" id="about">
-		<h2>About</h2>
-		<p class="todo">TODO: engineer to product story arrives in step 2.</p>
+
+	<section class="container block" aria-labelledby="more-h">
+		<h2 id="more-h">More work</h2>
+		<ul class="rows">
+			{
+				home.more.map((r) => (
+					<li class="row">
+						<div>
+							<h3>{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
+							<p class="muted">{r.oneLiner}</p>
+						</div>
+						<p class="label tag">{r.tag}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="container block" id="about" aria-labelledby="about-h">
+		<h2 id="about-h">Engineer to product</h2>
+		<ol class="timeline">
+			{
+				home.story.steps.map((s) => (
+					<li>
+						<p class="label">{s.when}</p>
+						<p>{s.what}</p>
+					</li>
+				))
+			}
+		</ol>
+		<p class="closing">{home.story.closing}</p>
 	</section>
 </Base>
 
@@ -33,14 +80,79 @@ import Base from '../layouts/Base.astro';
 	h1 {
 		font-size: var(--fs-hero);
 		line-height: var(--lh-hero);
+		max-width: 20ch;
 	}
-	.placeholder {
-		padding-block: var(--space-6);
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-5);
+		margin-top: var(--space-2);
+	}
+	.block {
+		padding-block: var(--space-7);
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-5);
 	}
 	h2 {
 		font-size: var(--fs-h2);
 		line-height: var(--lh-h2);
+	}
+	h3 {
+		font-size: var(--fs-body);
+		line-height: var(--lh-h2);
+	}
+	.cards {
+		display: grid;
+		gap: var(--space-4);
+	}
+	.card {
+		background: var(--surface);
+		border: var(--border-width) solid var(--border);
+		border-radius: var(--radius-card);
+		padding: var(--space-5);
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+	}
+	.metric {
+		font-family: var(--font-serif);
+		font-size: var(--fs-metric);
+		line-height: var(--lh-metric);
+		color: var(--accent);
+	}
+	.pending {
+		color: var(--text-muted);
+	}
+	.rows {
+		border-top: var(--border-width) solid var(--border);
+	}
+	.row {
+		display: grid;
+		gap: var(--space-2);
+		padding-block: var(--space-4);
+		border-bottom: var(--border-width) solid var(--border);
+	}
+	.timeline {
+		display: grid;
+		gap: var(--space-4);
+	}
+	.closing {
+		font-family: var(--font-serif);
+		font-size: var(--fs-h2);
+		line-height: var(--lh-h2);
+	}
+	@media (min-width: 48rem) {
+		.cards {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.row {
+			grid-template-columns: 1fr auto;
+			align-items: baseline;
+			gap: var(--space-6);
+		}
+		.timeline {
+			grid-template-columns: repeat(4, 1fr);
+			gap: var(--space-5);
+		}
 	}
 </style>

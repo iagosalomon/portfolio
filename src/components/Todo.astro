@@ -1,0 +1,19 @@
+---
+// Visible placeholder for any missing fact. Pass the full text, e.g. "TODO: final count".
+const { text } = Astro.props;
+---
+
+<span class="todo-mark">{text}</span>
+
+<style>
+	.todo-mark {
+		font-family: var(--font-mono);
+		font-size: var(--fs-small);
+		line-height: var(--lh-small);
+		color: var(--text-muted);
+		border: var(--border-width) dashed var(--border);
+		border-radius: var(--radius-small);
+		padding: 0 var(--space-2);
+		display: inline-block;
+	}
+</style>
