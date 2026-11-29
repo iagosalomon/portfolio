@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iago Salomon · Product + AI</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0A0A0A;color:#fff;font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#fff;text-decoration:none}a:hover{color:#A78BFA}
+:focus-visible{outline:2px solid #A78BFA;outline-offset:4px;border-radius:6px}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.wrap{max-width:1440px;margin:0 auto}
+/* hero */
+.hero{position:sticky;top:0;height:100vh;min-height:620px;max-height:1000px;overflow:hidden;z-index:0}
+.layer{position:absolute;inset:0;will-change:transform,opacity}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
+.sc.on{opacity:1}
+.code{position:absolute;left:7%;top:18%;font-family:'Courier New',monospace;font-size:18px;line-height:2;color:#3F3468;white-space:pre}
+.grid{background:#221A3A;background-image:linear-gradient(#30265A 1px,transparent 1px),linear-gradient(90deg,#30265A 1px,transparent 1px);background-size:80px 80px}
+.bars{position:absolute;left:7%;bottom:22%;display:flex;align-items:flex-end;gap:24px}
+.bars div{width:70px;background:#4A3B82;border-radius:6px 6px 0 0}
+.me{position:absolute;left:50%;bottom:0;height:96%;max-height:900px;width:auto;z-index:2;transform-origin:50% 100%;will-change:transform,opacity}
+.nav{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 44px}
+.nav .links{display:flex;gap:30px;font-size:15px}
+.htxt{position:absolute;left:44px;right:44px;bottom:52px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;will-change:transform,opacity}
+.role{margin:0 0 12px;font-style:italic;font-size:36px;color:#A78BFA;min-height:44px}
+.name{margin:0;font-size:clamp(68px,12.5vw,190px);line-height:.86;letter-spacing:-.045em;font-weight:500}
+.pos{max-width:360px;padding-bottom:10px}
+.pos p{margin:0 0 14px;font-size:20px;line-height:1.45}
+.pos small{font-size:14px;color:#CFCFCF}
+/* sheet */
+.sheet{position:relative;z-index:1;background:#0A0A0A;border-radius:36px 36px 0 0;margin-top:-40px}
+section{padding:120px 48px}
+.h2{margin:0;font-size:clamp(38px,5vw,72px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:36px;padding:0 24px}
+.head p{margin:0;font-size:15px;color:#CFCFCF}
+/* rows */
+.row{border-top:1px solid #222;padding:0 24px;transition:background .6s cubic-bezier(.4,0,.2,1),border-radius .6s}
+.row.open{background:#7C3AED;border-radius:20px;border-top-color:transparent}
+.row.open+.row{border-top-color:transparent}
+.rbtn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:28px;padding:30px 0;cursor:pointer}
+.rn{font-size:15px;color:#9A9A9A;width:32px;flex:none}
+.rt{flex:1;font-size:clamp(26px,3.6vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.rm{font-size:clamp(24px,3vw,44px);color:#A78BFA;white-space:nowrap}
+.row.open .rn{color:#EDE7FF}.row.open .rm{color:#fff}
+.more{max-height:0;opacity:0;overflow:hidden;transition:max-height .8s cubic-bezier(.4,0,.2,1),opacity .5s ease .1s}
+.row.open .more{max-height:800px;opacity:1}
+.inner{display:flex;flex-wrap:wrap;gap:32px 40px;padding:4px 0 40px 60px;align-items:flex-end}
+.txt{flex:1 1 420px;min-width:0}
+.meta,.tools{margin:0 0 12px;font-size:14px;color:#EDE7FF}
+.story{margin:0 0 16px;font-size:20px;line-height:1.5;max-width:620px}
+.cta{display:inline-block;background:#0A0A0A;color:#fff;border-radius:999px;padding:14px 24px;font-size:15px}
+.cta:hover{color:#A78BFA}
+.viz{flex:0 0 300px;max-width:100%;background:#6A2FD3;border-radius:16px;padding:20px}
+.viz small{display:block;margin-top:12px;font-size:13px;color:#EDE7FF}
+.fun{display:flex;align-items:flex-end;gap:14px;height:150px}
+.fun div{flex:1;height:0;background:#fff;border-radius:6px 6px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.row.open .fun div:nth-child(1){height:52%;opacity:.55;transition-delay:.35s}
+.row.open .fun div:nth-child(2){height:69%;opacity:.75;transition-delay:.55s}
+.row.open .fun div:nth-child(3){height:100%;transition-delay:.75s}
+.shr div{height:22px;background:#fff;border-radius:4px}
+.shr div:first-child{opacity:.5;margin-bottom:12px}
+.shr div:last-child{width:100%;transition:width 1.3s cubic-bezier(.65,0,.35,1) .4s}
+.row.open .shr div:last-child{width:12%}
+.score{margin:0;font-size:96px;line-height:1}
+/* story */
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;padding:0 24px}
+.panel{position:sticky;top:48px;background:#141414;border-radius:24px;padding:36px}
+.panel .lbl{margin:0 0 6px;font-size:14px;color:#A78BFA}
+.panel .place{margin:0 0 18px;font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.panel .learned{margin:0 0 30px;font-size:28px;line-height:1.25;color:#E6E1F2}
+.fadeswap{transition:opacity .3s ease}
+.meter p{margin:0 0 8px;font-size:13px;color:#CFCFCF}
+.meter{margin-bottom:16px}
+.track{height:6px;background:#262626;border-radius:3px}
+.fill{height:6px;width:0;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.ms{display:grid;grid-template-columns:96px 1fr;gap:24px;padding:48px 0;border-top:1px solid #222;opacity:.35;transition:opacity .5s ease}
+.ms.lit{opacity:1}
+.ms .y{font-size:34px;color:#A78BFA;line-height:1}
+.ms h3{margin:0 0 8px;font-size:26px;font-weight:500;letter-spacing:-.02em}
+.ms p{margin:0 0 10px;font-size:17px;line-height:1.55;color:#CFCFCF}
+.ms .k{margin:0;font-size:13px;color:#A78BFA}
+/* dream */
+.dream{padding-top:140px;padding-bottom:120px}
+.dream .lbl{margin:0 0 56px;padding:0 24px;font-size:15px;color:#A78BFA}
+.ch{display:grid;grid-template-columns:120px minmax(0,1fr);gap:32px;padding:0 24px 96px}
+.ch .no{font-size:15px;color:#9A9A9A;padding-top:14px}
+.ch h3{margin:0 0 22px;font-size:clamp(36px,5.4vw,80px);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.ch h3 span{opacity:.18;transition:opacity .25s linear}
+.ch h3 span.on{opacity:1}
+.ch p{margin:0;max-width:640px;font-size:20px;line-height:1.6;color:#CFCFCF}
+.dream .last h3{color:#A78BFA}
+/* showcase */
+.show{background:#7C3AED;border-radius:36px;padding:72px 56px}
+.show .h{margin:0 0 56px;font-size:clamp(40px,6vw,92px);font-weight:500;letter-spacing:-.04em;line-height:.95;max-width:1100px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:#6A2FD3;border-radius:20px;padding:28px}
+.card h3{margin:0 0 12px;font-size:22px;font-weight:500}
+.card p{margin:0;font-size:16px;line-height:1.6;color:#EDE7FF}
+.focus{display:flex;flex-wrap:wrap;gap:40px 56px;margin-top:56px;padding-top:40px;border-top:1px solid #9461F0}
+.focus p{margin:0 0 6px;font-size:14px;color:#EDE7FF}
+.focus .big{margin:0;font-size:clamp(30px,3.4vw,44px);line-height:1.05;color:#fff}
+/* contact */
+.bye{margin:0;font-size:clamp(52px,9vw,140px);font-weight:500;letter-spacing:-.045em;line-height:.92}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:48px}
+.pill{border:1px solid #3A3A3A;border-radius:999px;padding:18px 30px;font-size:17px;text-align:center}
+.pill.p{background:#7C3AED;border-color:#7C3AED}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:120px;padding-top:28px;border-top:1px solid #222;font-size:14px;color:#9A9A9A}
+.badge{position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;color:#0A0A0A;border-radius:999px;padding:8px 14px;font-size:12px}
+/* mobile */
+@media (max-width:860px){
+ .nav{padding:20px}.nav .links{gap:18px;font-size:14px}
+ .hero{height:100svh;min-height:560px}
+ .me{height:72%}
+ .htxt{left:20px;right:20px;bottom:28px;flex-direction:column;align-items:flex-start;gap:16px}
+ .role{font-size:26px;min-height:32px;margin-bottom:6px}
+ .pos{max-width:none;padding:0}.pos p{font-size:17px}
+ .code{font-size:12px;left:20px;top:12%}.bars{left:20px}.bars div{width:40px}
+ section{padding:80px 16px}
+ .head{padding:0 8px}
+ .row{padding:0 16px}
+ .rbtn{flex-wrap:wrap;gap:6px 14px;padding:24px 0}
+ .rn{width:auto}
+ .rt{flex-basis:100%;order:2}
+ .rm{order:1;margin-left:auto}
+ .inner{padding:0 0 28px 0}
+ .viz{flex:1 1 100%}
+ .story{font-size:17px}
+ .sg{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+ .sa{position:sticky;top:0;z-index:2;background:#0A0A0A;padding:10px 0}
+ .panel{position:static;padding:18px 20px;border-radius:16px}
+ .panel .place{font-size:20px;margin-bottom:6px}
+ .panel .learned{font-size:19px;margin-bottom:14px}
+ .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .meter{margin:0}
+ .ms{grid-template-columns:64px 1fr;gap:14px;padding:32px 0}
+ .ms .y{font-size:26px}.ms h3{font-size:20px}.ms p{font-size:15px}
+ .show{padding:44px 22px;border-radius:24px}
+ .dream{padding-top:90px;padding-bottom:60px}.dream .lbl{padding:0 8px;margin-bottom:36px}
+ .ch{grid-template-columns:1fr;gap:8px;padding:0 8px 64px}.ch .no{padding-top:0}.ch p{font-size:17px}
+ .cards{grid-template-columns:1fr}
+ .btns .pill{flex:1 1 100%}
+ .badge{right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="layer" id="bg">
+<div class="sc on" style="background:#1C1630" data-role="Engineer."><div class="code" aria-hidden="true">func registerEntrant(_ car: Car) async {
+    guard car.isApproved else { return }
+    let invoice = try await stripe.invoice(car)
+    mailjet.send(invoice.link, to: car.owner)
+}</div></div>
+<div class="sc grid" data-role="Designer."></div>
+<div class="sc" style="background:#261D40" data-role="Operator."><div class="bars" aria-hidden="true"><div style="height:160px"></div><div style="height:240px"></div><div style="height:330px"></div><div style="height:430px"></div></div></div>
+<div class="sc" style="background:#2B1F4A" data-role="AI builder."><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g stroke="#55459A" stroke-width="2"><line x1="160" y1="200" x2="360" y2="340"/><line x1="360" y1="340" x2="1100" y2="220"/><line x1="360" y1="340" x2="420" y2="620"/><line x1="160" y1="200" x2="190" y2="560"/><line x1="1100" y1="220" x2="1280" y2="520"/></g><g fill="#7C3AED"><circle cx="160" cy="200" r="14"/><circle cx="360" cy="340" r="20"/><circle cx="1100" cy="220" r="14"/><circle cx="420" cy="620" r="14"/><circle cx="190" cy="560" r="14"/><circle cx="1280" cy="520" r="12"/></g></svg></div>
+</div>
+<img class="me" id="me" src="hero-me.webp" alt="Iago Salomon">
+<nav class="nav"><a href="#top" style="font-size:16px;font-weight:500">Iago Salomon</a><div class="links"><a href="#work">Work</a><a href="#story">About</a><a href="#why">Why</a><a href="#contact">Contact</a></div></nav>
+<div class="htxt" id="htxt">
+<div><p class="role serif" id="role">Engineer.</p><h1 class="name">Iago<br>Salomon</h1></div>
+<div class="pos"><p>I connect business problems, people and tools, including AI, into systems that work.</p><small>Product · AI implementation · Automation</small></div>
+</div>
+</header>
+
+<div class="sheet">
+<section id="work" class="wrap">
+<div class="head"><h2 class="h2">Selected work</h2><p>8 projects · tap or hover to open</p></div>
+<div id="rows"></div>
+<div style="border-top:1px solid #222"></div>
+</section>
+
+<section id="story" class="wrap">
+<h2 class="h2" style="margin-bottom:56px;padding:0 8px">How I got here</h2>
+<div class="sg">
+<aside class="sa"><div class="panel">
+<p class="lbl">What I learned at</p>
+<p class="place fadeswap" id="place"></p>
+<p class="learned serif fadeswap" id="learned"></p>
+<div class="meters">
+<div class="meter"><p>Tech</p><div class="track"><div class="fill" id="mTe" style="background:#7C3AED"></div></div></div>
+<div class="meter"><p>Design</p><div class="track"><div class="fill" id="mDe" style="background:#A78BFA"></div></div></div>
+<div class="meter"><p>Business</p><div class="track"><div class="fill" id="mBu" style="background:#E9E3FF"></div></div></div>
+</div>
+</div></aside>
+<div id="ms"></div>
+</div>
+</section>
+
+<section class="wrap dream" id="why">
+<p class="lbl">Why I do this</p>
+<div class="ch"><span class="no">01</span><div><h3 class="wl">I started by building.</h3><p>As an engineer I shipped what I was handed. I cared about the product and the people using it, but I had very little say in either.</p></div></div>
+<div class="ch"><span class="no">02</span><div><h3 class="wl">I kept seeing the same gap.</h3><p>In production, tech and design often don't really understand each other, and good ideas get lost somewhere in between.</p></div></div>
+<div class="ch"><span class="no">03</span><div><h3 class="wl">So I learned design.</h3><p>UX taught me to start with the user. It also showed me something I didn't expect: how much the business side matters.</p></div></div>
+<div class="ch"><span class="no">04</span><div><h3 class="wl">Then I found Sheni's.</h3><p>A family business where I could get deep into the business, learn fast, and see my impact first hand, every single week.</p></div></div>
+<div class="ch"><span class="no">05</span><div><h3 class="wl">Automation found me along the way.</h3><p>Working as a team of one, I learned how AI in a business gives people back time for the work only they can do.</p></div></div>
+<div class="ch last"><span class="no">Now</span><div><h3 class="wl">Business, tech and design, working as one.</h3><p>That's the work I want: product roles where all three sides meet to build better products for the company and for the people who use them, with AI and automation as my edge.</p></div></div>
+</section>
+
+<section class="wrap" style="padding-top:40px;padding-bottom:40px">
+<div class="show">
+<p style="margin:0 0 16px;font-size:16px;color:#EDE7FF">All of it, together</p>
+<h2 class="h">End to end: business, tech and design.</h2>
+<div class="cards">
+<div class="card"><h3>Business</h3><p>Discovery with real stakeholders, ROI-first decisions, owning outcomes in a family business.</p></div>
+<div class="card"><h3>Tech</h3><p>Four years of production iOS, cloud and security, automation and AI agents I build myself.</p></div>
+<div class="card"><h3>Design</h3><p>UX training, research and interfaces that people actually adopt.</p></div>
+</div>
+<div class="focus"><div><p>Focus</p><p class="big serif">AI and product</p></div><div><p>Built for</p><p class="big serif">Product, AI implementation and automation roles</p></div></div>
+</div>
+</section>
+
+<section id="contact" class="wrap" style="padding-top:140px;padding-bottom:60px">
+<h2 class="bye">Let's build something<br><span class="serif" style="font-style:italic;color:#A78BFA">that works.</span></h2>
+<div class="btns"><a class="pill p" href="mailto:iago_salomon@hotmail.com">Email me</a><a class="pill" href="https://www.linkedin.com/in/iagosalomon">LinkedIn</a><a class="pill" href="#contact">Resume ↓</a></div>
+<footer><span>© 2026 Iago Salomon · Calgary, Alberta</span><span>Built with Claude Code</span></footer>
+</section>
+</div>
+<div class="badge">Design preview v1 · not final</div>
+
+<script>
+(function(){
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rows = [
+ {t:'Saving Eurofest',m:'22 → 42',meta:'Product owner · Aug 2026 · Built in 1 day',s:'Registrations were stuck at 22 of 70, three weeks out. Paying before approval scared people off, so I rebuilt the flow in a day.',tools:'Webflow · Tally · Airtable · Make · Stripe · Mailjet',href:'eurofest.html',v:'fun'},
+ {t:'AI agents for a one-person tech team',m:'2–4h → 25m',meta:'Designer and builder · 2026 · 4 agents in production',s:"I'm the only tech person at the shop. Claude agents do the checking and drafting, and every decision stays with me.",tools:'Claude · Claude Code · MCP · Microsoft 365 · GA4',href:'#work',v:'shr'},
+ {t:'From ranking well to converting well',m:'65 → 100',meta:'Designer, developer and analyst · 2025 to 2026',s:'We already ranked first. The data showed customers converting on Google, not on the site, so the goal changed.',tools:'Webflow · GA4 · Tag Manager · Search Console · Schema',href:'#work',v:'score'},
+ {t:'A front door for lost requests',m:'Discovery',meta:'Product owner · Oct 2026 to now',s:'Requests arrived by phone, email, web and Slack, and nobody owned them. Discovery with every role, then a working proof of concept.',tools:'Make · LLM step · Trello · Slack · Entra ID',href:'#work'},
+ {t:'Moving a 1987 business to the cloud',m:'Jun 2026',meta:'Sole IT lead · 2025 to 2026',s:'Paperless, Microsoft 365 and Entra ID, last server retired, hardened in phases without disrupting the shop.',tools:'Microsoft 365 · Entra ID · Intune · Defender · Veeam',href:'#work'},
+ {t:'Find your Tune',m:'UX',meta:'UX designer and builder · 2026',s:'A tuning configurator: make, model, year and engine to Stage 1, 2 or 3 with pricing and booking.',tools:'Webflow',href:'#work'},
+ {t:'Out-of-province inspections',m:'In progress',meta:'Product owner · 2026',s:'Turning a government PDF the shop system can’t hold into a workflow it can feed.',tools:'Protractor · Make · PDF automation',href:'#work'},
+ {t:'How this site was built',m:'Claude Code',meta:'Product owner · Nov 2026',s:'A human-in-the-loop AI delivery pipeline, used to ship this portfolio.',tools:'Claude Code · MCP · Astro · GSAP · Vercel',href:'#work'}
+];
+const viz = {
+ fun:'<div class="viz"><div class="fun"><div></div><div></div><div></div></div><small>Aug 19 · 20 · 24 → 22 · 29 · 42</small></div>',
+ shr:'<div class="viz shr"><div></div><div></div><small>Weekly security check: 2 to 4 hours → 20 to 30 min</small></div>',
+ score:'<div class="viz"><p class="score serif" data-score>65</p><small>SEO score, up from 65 · traffic +30% · leads +15%</small></div>'
+};
+const host = document.getElementById('rows');
+host.innerHTML = rows.map((r,i)=>`<div class="row" data-i="${i}"><button class="rbtn" aria-expanded="false"><span class="rn">0${i+1}</span><span class="rt">${r.t}</span><span class="rm serif">${r.m}</span></button><div class="more"><div class="inner"><div class="txt"><p class="meta">${r.meta}</p><p class="story">${r.s}</p><p class="tools">${r.tools}</p><a class="cta" href="${r.href}">Open case study →</a></div>${r.v?viz[r.v]:''}</div></div></div>`).join('');
+const els=[...host.querySelectorAll('.row')]; let cur=-1, ct;
+function open(i){ if(i===cur) return; cur=i;
+ els.forEach((e,j)=>{e.classList.toggle('open',j===i); e.querySelector('.rbtn').setAttribute('aria-expanded', j===i);});
+ clearInterval(ct); const sc=els[i].querySelector('[data-score]');
+ if(sc){ if(reduce){sc.textContent=100;return;} let v=65; sc.textContent=v; setTimeout(()=>{ct=setInterval(()=>{v++;sc.textContent=v;if(v>=100)clearInterval(ct)},28)},450); } }
+const hover = matchMedia('(hover: hover)').matches;
+els.forEach((e,i)=>{ e.querySelector('.rbtn').addEventListener('click',()=>open(i)); if(hover) e.addEventListener('mouseenter',()=>open(i)); e.querySelector('.rbtn').addEventListener('focus',()=>open(i)); });
+new IntersectionObserver((en,o)=>{ if(en[0].isIntersecting){ setTimeout(()=>open(0),400); o.disconnect(); } },{threshold:.3}).observe(host);
+
+const scenes=[...document.querySelectorAll('.sc')], role=document.getElementById('role'); let s=0;
+if(!reduce) setInterval(()=>{ scenes[s].classList.remove('on'); s=(s+1)%scenes.length; scenes[s].classList.add('on'); role.textContent=scenes[s].dataset.role; },2800);
+
+const ms=[
+ {y:'2018',t:'Computer science, São Paulo',d:'BSc at Mackenzie University.',k:'Tech',place:'Mackenzie University',l:'How systems work under the hood, and how to break hard problems into small ones.',m:[25,0,0]},
+ {y:'2019',t:'Apple Developer Academy',d:'Competitive-entry developer program.',k:'Tech · Design',place:'Apple Developer Academy',l:'Building in small teams and designing what I build, not just coding it.',m:[45,20,5]},
+ {y:'2020',t:'Itaú Unibanco, iOS engineer',d:'Owned the sales area of the business banking app and led an SDK migration across teams.',k:'Tech · Business',place:'Itaú Unibanco',l:'Owning a product area end to end, and coordinating several teams through one big change.',m:[70,25,25]},
+ {y:'2022',t:'CI&T at Johnson & Johnson',d:'Production iOS apps for 29 months, and the bridge between teams across time zones.',k:'Tech · Business',place:'CI&T at Johnson & Johnson',l:'Being the person between teams: clear standards, clear communication, across time zones.',m:[85,30,45]},
+ {y:'2023',t:'Brazil → Calgary',d:'New country, new start.',k:'Life',place:'Calgary',l:'Starting over, adapting fast, and earning trust from zero.',m:[85,35,55]},
+ {y:'2024',t:'SAIT, Interactive Design (UX)',d:'Formal training in research, UX and interface design.',k:'Design',place:'SAIT',l:'Research before solutions, and designing for the people who actually use the thing.',m:[88,80,58]},
+ {y:'2024',t:"Sheni's Auto-Trend, all of tech",d:'IT, website, SEO, ads, automation and sales. Eurofest, the cloud move, AI agents.',k:'Business · Design · AI',place:"Sheni's Auto-Trend",l:'Owning outcomes: discovery, data, automation and AI, all judged by what they earn the business.',m:[100,100,100]}
+];
+const msHost=document.getElementById('ms');
+msHost.innerHTML=ms.map((m,i)=>`<div class="ms" data-i="${i}"><span class="y serif">${m.y}</span><div><h3>${m.t}</h3><p>${m.d}</p><p class="k">${m.k}</p></div></div>`).join('');
+const msEls=[...msHost.children], place=document.getElementById('place'), learned=document.getElementById('learned'); let act=-1;
+function setAct(i){ if(i===act) return; act=i; const m=ms[i];
+ msEls.forEach((e,j)=>e.classList.toggle('lit',j<=i));
+ place.style.opacity=learned.style.opacity=0;
+ setTimeout(()=>{place.textContent=m.place; learned.textContent=m.l; place.style.opacity=learned.style.opacity=1;}, reduce?0:200);
+ ['mTe','mDe','mBu'].forEach((id,k)=>document.getElementById(id).style.width=m.m[k]+'%'); }
+setAct(0);
+
+const bg=document.getElementById('bg'), me=document.getElementById('me'), ht=document.getElementById('htxt'); let tick=false;
+function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(()=>{ tick=false;
+ const p = reduce?0:Math.min(1,Math.max(0,scrollY/(innerHeight*0.85)));
+ bg.style.transform=`scale(${1+p*0.08})`; bg.style.opacity=1-p*0.85;
+ me.style.transform=`translateX(-50%) translateY(${p*120}px) scale(${1-p*0.18})`; me.style.opacity=1-p*0.85;
+ ht.style.transform=`translateY(${-p*160}px)`; ht.style.opacity=1-p*0.9;
+ let a=0; msEls.forEach((e,j)=>{ if(e.getBoundingClientRect().top<innerHeight*0.55) a=j; }); setAct(a); }); }
+
+const wl=[...document.querySelectorAll('.wl')];
+wl.forEach(h=>{ h.innerHTML=h.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' '); });
+function words(){ wl.forEach(h=>{ const r=h.getBoundingClientRect(); const sp=h.children; const f=reduce?1:Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(innerHeight*0.45))); const n=Math.round(f*sp.length); for(let k=0;k<sp.length;k++) sp[k].classList.toggle('on',k<n); }); }
+addEventListener('scroll',()=>requestAnimationFrame(words),{passive:true}); words();
+me.style.transform='translateX(-50%)';
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

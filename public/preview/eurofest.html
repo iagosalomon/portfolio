@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving Eurofest · Iago Salomon</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0A0A0A;font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#6D28D9}
+:focus-visible{outline:2px solid #7C3AED;outline-offset:3px;border-radius:6px}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.top{position:sticky;top:0;z-index:0;background:#0A0A0A;color:#fff;padding:26px 48px 160px;will-change:transform,opacity}
+.top a{color:#fff;text-decoration:none}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.nav .links{display:flex;gap:28px;font-size:15px}
+.hd{max-width:1200px;margin:100px auto 0}
+.crumb{margin:0 0 22px;font-size:15px;color:#CFCFCF}
+h1{margin:0;font-size:clamp(40px,6.2vw,96px);font-weight:500;letter-spacing:-.04em;line-height:.98;max-width:1100px}
+.sum{margin:26px 0 0;max-width:680px;font-size:21px;line-height:1.5;color:#E6E1F2}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:52px}
+.stat{flex:1 1 200px;border:1px solid #2A2A2A;border-radius:18px;padding:24px}
+.stat b{display:block;font-size:64px;line-height:1;color:#A78BFA;font-weight:400}
+.stat span{display:block;margin-top:10px;font-size:15px;color:#CFCFCF}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:#7C3AED;z-index:60;display:none}
+main{position:relative;z-index:1;margin-top:-80px;background:#F4F1EC;color:#0A0A0A;border-radius:32px 32px 0 0;padding:96px 48px 120px}
+.lay{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:180px minmax(0,1fr);gap:64px}
+.idx{position:sticky;top:32px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.idx a{text-decoration:none;color:#4A4A4A;padding:6px 0 6px 14px;border-left:2px solid #DDD8CF;transition:color .35s,border-color .35s}
+.idx a.on{color:#6D28D9;border-left-color:#6D28D9;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-bottom:48px;border-bottom:1px solid #DDD8CF}
+.facts p{margin:0;font-size:16px;line-height:1.4}.facts small{display:block;margin-bottom:6px;font-size:13px;color:#4A4A4A}
+section{padding-top:96px}
+h2{margin:0 0 28px;font-size:clamp(30px,3.4vw,48px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.body{margin:0 0 20px;font-size:19px;line-height:1.65;max-width:68ch}
+.ev{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}
+.shot{flex:1.4 1 340px;min-height:240px;background:#E4DED3;border-radius:16px;display:flex;align-items:flex-end;padding:20px;font-size:14px;color:#4A4A4A}
+.nums{flex:1 1 220px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.nums b{display:block;font-size:56px;line-height:1;color:#6D28D9;font-weight:400}.nums span{font-size:15px;color:#4A4A4A}
+.dec{display:grid;gap:12px}
+.d{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;background:#fff;border:1px solid #DDD8CF;border-radius:16px;padding:20px 22px;font-size:16px;line-height:1.45}
+.d small{display:block;margin-bottom:4px;font-size:12px;color:#6D28D9}
+.d .w,.d .c{color:#4A4A4A}
+.steps{display:flex;gap:12px;flex-wrap:wrap}
+.step{flex:1 1 150px;text-align:left;border:1px solid #DDD8CF;background:#fff;color:#0A0A0A;border-radius:16px;padding:20px;font:inherit;cursor:pointer;min-height:110px;transition:background .5s,color .5s,border-color .5s}
+.step small{display:block;font-size:13px;opacity:.75;margin-bottom:8px}.step b{font-size:18px;font-weight:500;line-height:1.25}
+.step.done{background:#EDE7FF}.step.on{background:#7C3AED;border-color:#7C3AED;color:#fff}
+.act{margin-top:20px;background:#fff;border:1px solid #DDD8CF;border-radius:16px;padding:26px}
+.act small{display:block;font-size:13px;color:#6D28D9;margin-bottom:6px}.act p{margin:0;font-size:19px;line-height:1.55}
+.res{background:#0A0A0A;color:#fff;border-radius:24px;padding:40px}
+.cols{display:flex;align-items:flex-end;gap:28px;height:300px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.col b{font-size:48px;line-height:1;font-weight:400;margin-bottom:10px}
+.col i{display:block;height:0;background:#7C3AED;border-radius:10px 10px 0 0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.days{display:flex;gap:28px;margin-top:14px;font-size:15px;color:#CFCFCF}.days span{flex:1}
+.q{margin:0 0 28px;font-size:clamp(28px,3vw,44px);line-height:1.2}
+.gal{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:40px}
+.gal div{height:260px;background:#E4DED3;border-radius:16px;display:flex;align-items:flex-end;padding:18px;font-size:14px;color:#4A4A4A}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rev.in{opacity:1;transform:none}
+.end{position:relative;z-index:1;background:#0A0A0A;color:#fff;padding:140px 48px 60px}
+.end a{color:#fff;text-decoration:none}
+.end h2{font-size:clamp(42px,6vw,96px);letter-spacing:-.04em;line-height:.98;margin:0}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:44px}
+.pill{border:1px solid #3A3A3A;border-radius:999px;padding:18px 30px;font-size:17px;text-align:center}.pill.p{background:#7C3AED;border-color:#7C3AED}
+.next{display:flex;align-items:baseline;gap:28px;margin-top:110px;padding:30px 0;border-top:1px solid #222;border-bottom:1px solid #222}
+.next .t{flex:1;font-size:clamp(26px,3.6vw,52px);font-weight:500;letter-spacing:-.03em}
+.next .m{font-size:clamp(24px,3vw,44px);color:#A78BFA}
+.badge{position:fixed;right:16px;bottom:16px;z-index:50;background:#0A0A0A;color:#fff;border-radius:999px;padding:8px 14px;font-size:12px}
+@media (max-width:860px){
+ .top{padding:20px 20px 120px}.nav .links{gap:16px;font-size:14px}
+ .hd{margin-top:56px}.sum{font-size:17px}
+ .stat{padding:18px}.stat b{font-size:44px}
+ main{padding:56px 18px 80px;border-radius:24px 24px 0 0}
+ .lay{grid-template-columns:minmax(0,1fr);gap:0}
+ .lay>aside{display:none}.prog{display:block}
+ .facts{grid-template-columns:1fr 1fr}
+ section{padding-top:64px}
+ .body{font-size:17px}
+ .d{grid-template-columns:1fr;gap:10px}
+ .steps{flex-direction:column}.step{min-height:0}
+ .res{padding:24px}.cols{height:220px;gap:16px}.col b{font-size:34px}.days{gap:16px;font-size:13px}
+ .gal{grid-template-columns:1fr}.gal div{height:180px}
+ .end{padding:90px 20px 40px}.btns .pill{flex:1 1 100%}
+ .next{flex-wrap:wrap;gap:6px 14px}.next .t{flex-basis:100%;order:2}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="top" id="top">
+<nav class="nav"><a href="index.html" style="font-size:16px;font-weight:500">Iago Salomon <span style="color:#A78BFA;font-weight:400">· Product + AI</span></a><div class="links"><a href="index.html#work">Work</a><a href="index.html#story">About</a><a href="#contact">Contact</a></div></nav>
+<div class="hd">
+<p class="crumb">Work / Eurofest · August 2026</p>
+<h1>Saving Eurofest: <span class="serif" style="color:#A78BFA">22 → 42</span> registrations in five days</h1>
+<p class="sum">Registrations for the shop's annual European car show were stuck three weeks out. The data pointed to one design choice. I rebuilt the flow in a day.</p>
+<div class="stats"><div class="stat"><b class="serif">22 → 42</b><span>registrations in 5 days</span></div><div class="stat"><b class="serif">~6%</b><span>form completion before</span></div><div class="stat"><b class="serif">1 day</b><span>to rebuild the flow</span></div></div>
+</div>
+</div>
+
+<main>
+<div class="lay">
+<aside><nav class="idx" id="idx" aria-label="Sections">
+<a href="#context">Context</a><a href="#decisions">Decisions</a><a href="#built">What I built</a><a href="#results">Results</a><a href="#learned">What I learned</a><a href="#next">What's next</a>
+</nav></aside>
+<div style="min-width:0">
+<div class="facts rev"><div><small>Role</small><p>Product owner, designer and builder</p></div><div><small>When</small><p>August 2026</p></div><div><small>Built in</small><p>One day</p></div><div><small>Tools</small><p>Webflow, Tally, Airtable, Make, Stripe, Mailjet, Meta Ads</p></div></div>
+
+<section id="context">
+<h2 class="rev">The data pointed to one design choice</h2>
+<p class="body rev">Eurofest is Sheni's Auto-Trend's annual European car show, now in its eighth year. In 2025 it drew 81 entries from 76 owners. For 2026 it moved to a new stack, and on August 19, with the show on September 12, there were 22 registrations against a 70-car minimum. The owner was ready to cancel.</p>
+<p class="body rev">The form asked entrants to pay before anyone had approved their car. At a judged show, that's a big ask: pay first, and maybe find out later you weren't accepted.</p>
+<div class="ev rev"><div class="shot">Screenshot: Tally form analytics [to add]</div><div class="nums"><div><b class="serif">360</b><span>visits to the form</span></div><div><b class="serif">22</b><span>submissions</span></div><div><b class="serif">~4s</b><span>average visit</span></div></div></div>
+</section>
+
+<section id="decisions">
+<h2 class="rev">Decisions and trade-offs</h2>
+<div class="dec" id="dec"></div>
+</section>
+
+<section id="built">
+<h2 class="rev">What I built: people decide, automation executes</h2>
+<p class="body rev" style="color:#4A4A4A;font-size:16px">Each step lights up as you scroll. Tap a step to jump to it.</p>
+<div class="steps" id="steps"></div>
+<div class="act" id="act" aria-live="polite"><small id="actL"></small><p id="actT"></p></div>
+</section>
+
+<section id="results">
+<h2 class="rev">Registrations nearly doubled in five days</h2>
+<div class="res" id="res"><div class="cols"><div class="col"><b class="serif">22</b><i data-h="52%" style="opacity:.55"></i></div><div class="col"><b class="serif">29</b><i data-h="69%" style="opacity:.78"></i></div><div class="col"><b class="serif" style="color:#A78BFA">42</b><i data-h="100%"></i></div></div><div class="days"><span>Aug 19 · rebuild day</span><span>Aug 20</span><span>Aug 24</span></div></div>
+<p class="body rev" style="margin-top:28px">Payments, confirmations and refunds now run without anyone chasing them. Relaunch: a re-engagement email to the 76 owners from 2025, and a Meta campaign at $10 a day.</p>
+</section>
+
+<section id="learned">
+<h2 class="rev">What I learned</h2>
+<p class="q serif rev">“Look at where people drop off before spending more on marketing.”</p>
+<p class="q serif rev">“Disagree, commit, then come back with data.”</p>
+<p class="q serif rev">“Keep the human decisions human.”</p>
+</section>
+
+<section id="next">
+<h2 class="rev">What's next</h2>
+<p class="body rev" style="color:#4A4A4A">Final registration count, show day and automatic refunds: to add.</p>
+<div class="gal rev"><div>eurofest.net, before and after [to add]</div><div>Airtable control screen [to add]</div></div>
+</section>
+</div></div>
+</main>
+
+<section class="end" id="contact">
+<div style="max-width:1200px;margin:0 auto">
+<h2>Want this kind of thinking <span class="serif" style="font-style:italic;color:#A78BFA">on your team?</span></h2>
+<div class="btns"><a class="pill p" href="mailto:iago_salomon@hotmail.com">Email me</a><a class="pill" href="https://www.linkedin.com/in/iagosalomon">LinkedIn</a><a class="pill" href="#contact">Resume ↓</a></div>
+<a class="next" href="index.html#work"><span style="font-size:15px;color:#9A9A9A">Next</span><span class="t">AI agents for a one-person tech team</span><span class="m serif">2–4h → 25m</span></a>
+<p style="margin:40px 0 0;font-size:14px;color:#9A9A9A">© 2026 Iago Salomon · Built with Claude Code</p>
+</div>
+</section>
+<div class="badge">Design preview v1 · not final</div>
+
+<script>
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dec=[['Apply free, pay only after approval','Removes the biggest barrier at the moment of highest drop-off','Payment is collected later, so collection must be automatic'],['People decide, automation executes','Approval and refunds are judgment calls; everything after them is mechanical','Organizers must keep statuses up to date'],['One control screen in Airtable','The whole lifecycle runs by changing a status','Less flexible than a custom admin tool'],['Build on tools we already had','Three weeks out, a new platform was too slow and risky','Some steps are glued together with Make'],['Migrate existing payers first','Nobody should be billed twice when the flow changes','An extra day of care before relaunch']];
+document.getElementById('dec').innerHTML=dec.map(d=>`<div class="d rev"><div><small>Decision</small><b style="font-weight:500">${d[0]}</b></div><div class="w"><small>Why</small>${d[1]}</div><div class="c"><small>Trade-off</small>${d[2]}</div></div>`).join('');
+const st=[['Free application','Entrants apply for free on eurofest.net. Tally creates a new record in Airtable.'],['Owner approves','The owner reviews the car and sets the status to Approved. The judgment call stays human.'],['Invoice sent','Make creates the Stripe customer and invoice and emails the payment link through Mailjet.'],['Paid and confirmed','When Stripe reports the payment, Make flips the record to Paid and sends the confirmation.'],['Refunds by status','An organizer sets the status to Refund. Make issues the Stripe refund and notifies the entrant.']];
+const sh=document.getElementById('steps');
+sh.innerHTML=st.map((s,i)=>`<button class="step" data-i="${i}"><small>Step ${i+1}</small><b>${s[0]}</b></button>`).join('');
+const sEls=[...sh.children]; let cur=-1;
+function setStep(i){ if(i===cur) return; cur=i; sEls.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('done',j<i);}); document.getElementById('actL').textContent='Step '+(i+1)+' · '+st[i][0]; document.getElementById('actT').textContent=st[i][1]; }
+setStep(0); let manual=0;
+sEls.forEach((e,i)=>e.addEventListener('click',()=>{manual=Date.now();setStep(i);}));
+const io=new IntersectionObserver(en=>en.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const res=document.getElementById('res');
+new IntersectionObserver((en,o)=>{ if(en[0].isIntersecting){ res.querySelectorAll('i').forEach((b,k)=>setTimeout(()=>b.style.height=b.dataset.h, reduce?0:k*220)); o.disconnect(); } },{threshold:.4}).observe(res);
+const ids=['context','decisions','built','results','learned','next'], links=[...document.querySelectorAll('#idx a')], top=document.getElementById('top'), prog=document.getElementById('prog'), built=document.getElementById('built');
+let tick=false;
+function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(()=>{ tick=false;
+ let a=0; ids.forEach((id,i)=>{ if(document.getElementById(id).getBoundingClientRect().top<innerHeight*0.4) a=i; }); links.forEach((l,i)=>l.classList.toggle('on',i===a));
+ const h=document.documentElement.scrollHeight-innerHeight; prog.style.width=(h>0?scrollY/h*100:0)+'%';
+ if(!reduce){ const p=Math.min(1,scrollY/(innerHeight*0.9)); top.style.transform=`scale(${1-p*0.06})`; top.style.opacity=1-p*0.65; }
+ if(Date.now()-manual>1500){ const r=built.getBoundingClientRect(); if(r.top<innerHeight*0.6 && r.bottom>0){ const f=Math.min(0.999,Math.max(0,(innerHeight*0.6-r.top)/(r.height*0.9))); setStep(Math.floor(f*st.length)); } }
+}); }
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
